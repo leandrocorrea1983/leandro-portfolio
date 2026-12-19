@@ -1,0 +1,1077 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Leandro Corrêa | Product Manager</title>
+    <meta
+      name="description"
+      content="Leandro Corrêa — Product Manager com 7 anos de experiência em Growth, Lifecycle e Go-to-market. Cases de sucesso, experiência e habilidades."
+    />
+    <meta property="og:title" content="Leandro Corrêa | Product Manager" />
+    <meta
+      property="og:description"
+      content="Domino estratégias para gerar e comunicar valor de Produto, melhorar a conversão no funil e otimizar a eficiência do CAC."
+    />
+    <meta property="og:type" content="website" />
+
+    <!-- Fonte Satoshi (700 e 900) via Fontshare -->
+    <link rel="preconnect" href="https://api.fontshare.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://api.fontshare.com/v2/css?f[]=satoshi@700,900&display=swap"
+    />
+
+    <!-- Tailwind Play CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Configuração centralizada de tokens no Tailwind (mesmo padrão dos cases) -->
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              canvas: '#FFFFFF',
+              ink: '#0A0A0A',
+              'ink-body': '#171717',
+              'ink-secondary': '#525252',
+              'ink-muted': '#737373',
+              surface: '#FAFAFA',
+              hairline: '#E5E5E5',
+              accent: {
+                pink: '#e30b5d',
+                blue: '#250be3',
+                yellow: '#e6b700',
+              },
+            },
+            fontFamily: {
+              display: ['Satoshi', '"Helvetica Neue"', 'Helvetica', 'Arial', 'sans-serif'],
+              body: ['"Helvetica Neue"', 'Helvetica', 'Arial', 'sans-serif'],
+            },
+            maxWidth: {
+              container: '1100px',
+              reading: '68ch',
+            },
+            transitionDuration: {
+              ui: '200ms',
+            },
+          },
+        },
+      };
+    </script>
+
+    <!-- Estilos base globais, variáveis CSS e regras de acessibilidade/animação -->
+    <style>
+      :root {
+        --color-bg: #ffffff;
+        --color-ink: #0a0a0a;
+        --color-ink-body: #171717;
+        --color-ink-secondary: #525252;
+        --color-ink-muted: #737373;
+        --color-surface: #fafafa;
+        --color-hairline: #e5e5e5;
+        --color-accent-pink: #e30b5d;
+        --color-accent-blue: #250be3;
+        --color-accent-yellow: #e6b700;
+        --font-display: 'Satoshi', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+        --font-body: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+      }
+
+      html {
+        scroll-behavior: smooth;
+        background-color: var(--color-bg);
+        color: var(--color-ink);
+        font-family: var(--font-body);
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
+
+      body {
+        margin: 0;
+        background-color: var(--color-bg);
+        color: var(--color-ink);
+        overflow-x: hidden;
+      }
+
+      h1,
+      h2,
+      h3,
+      .font-display {
+        font-family: var(--font-display);
+        font-weight: 700;
+      }
+
+      /* Foco visível para navegação por teclado e acessibilidade */
+      a:focus-visible,
+      button:focus-visible {
+        outline: 2px solid var(--color-ink);
+        outline-offset: 4px;
+        border-radius: 2px;
+      }
+
+      /* Sublinhado grosso colorido no subtítulo do Hero */
+      .underline-accent {
+        display: inline-block;
+        padding-bottom: 2px;
+        background-repeat: no-repeat;
+        background-position: 0 92%;
+        background-size: 100% 4px;
+      }
+
+      .underline-pink {
+        background-image: linear-gradient(var(--color-accent-pink), var(--color-accent-pink));
+      }
+
+      .underline-blue {
+        background-image: linear-gradient(var(--color-accent-blue), var(--color-accent-blue));
+      }
+
+      .underline-yellow {
+        background-image: linear-gradient(var(--color-accent-yellow), var(--color-accent-yellow));
+      }
+
+      /* Sublinhado animado suave nos links de texto */
+      .link-underline {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+      }
+
+      .link-underline::after {
+        content: '';
+        position: absolute;
+        left: 0;
+        bottom: -3px;
+        width: 100%;
+        height: 1.5px;
+        background-color: var(--link-accent, var(--color-accent-pink));
+        transform: scaleX(0);
+        transform-origin: right center;
+        transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      .link-underline:hover::after,
+      .link-underline:focus-visible::after {
+        transform: scaleX(1);
+        transform-origin: left center;
+      }
+
+      /* Animação discreta de entrada ao rolar */
+      .reveal-section {
+        opacity: 0;
+        transform: translateY(16px);
+        transition: opacity 480ms cubic-bezier(0.16, 1, 0.3, 1),
+          transform 480ms cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      .reveal-section.is-visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+        .reveal-section {
+          opacity: 1;
+          transform: none;
+          transition: none;
+        }
+        .link-underline::after {
+          transition: none;
+        }
+      }
+    </style>
+
+    <!-- React 18 UMD + Babel Standalone via CDN -->
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  </head>
+
+  <body>
+    <div id="root"></div>
+
+    <script type="text/babel">
+      const { useEffect, useRef, useState } = React;
+
+      /* ==========================================================================
+         DADOS DA HOME (centralizados para facilitar manutenção e ajustes futuros)
+         ========================================================================== */
+      const SITE_CONFIG = {
+        authorName: 'Leandro Corrêa',
+        roleTitle: 'Product Manager',
+        backToTopLabel: 'Voltar ao topo',
+        photoSrc: './assets/aistudio/foto-leandro-correa_72a81d2c.jpg',
+        photoAlt: 'Leandro Corrêa',
+        navItems: [
+          { label: 'Cases', href: '#cases', color: '#e30b5d' },
+          { label: 'Sobre Mim', href: '#sobre-mim', color: '#250be3' },
+          { label: 'Educação', href: '#educacao', color: '#e6b700' },
+          { label: 'Experiência', href: '#experiencia', color: '#e30b5d' },
+          { label: 'Habilidades', href: '#habilidades', color: '#250be3' },
+        ],
+        ctaLinks: {
+          cv: '#cv',
+          linkedin: 'https://www.linkedin.com/in/leandrocorrea/',
+        },
+      };
+
+      const HOME_DATA = {
+        hero: {
+          title: 'Leandro Corrêa',
+          destaque:
+            'Domino estratégias para gerar e comunicar valor de Produto, melhorar a conversão no funil e otimizar a eficiência do CAC.',
+          buttons: [
+            {
+              label: '→ Sobre Mim',
+              href: '#sobre-mim',
+              variant: 'secondary-yellow',
+              external: false,
+            },
+            {
+              label: '→ Baixar CV',
+              href: SITE_CONFIG.ctaLinks.cv,
+              variant: 'primary',
+              external: false,
+            },
+            {
+              label: '→ Linkedin',
+              href: SITE_CONFIG.ctaLinks.linkedin,
+              variant: 'secondary-blue',
+              external: true,
+            },
+          ],
+        },
+        cases: {
+          title: 'Cases de Sucesso',
+          subtitle:
+            'Alguns projetos que conduzi do zero, desde a descoberta até o lançamento e crescimento.',
+          items: [
+            {
+              id: 'case-1',
+              href: './case-1-leads-descartados.html',
+              accentColor: '#e30b5d',
+              surfaceTint: '#FDF4F7',
+              title:
+                'Adicionei R$ 370K de prêmio (receita bruta) ao mês em 6 meses reativando leads descartados',
+              description:
+                'Saiba como fiz o resgate de 3,5% dos leads descartados de Seguro Auto virar nova fonte de receita para a BU.',
+            },
+            {
+              id: 'case-2',
+              href: './case-2-desistencias-vistoria.html',
+              accentColor: '#250be3',
+              surfaceTint: '#F4F3FE',
+              title:
+                'Recuperei R$ 1,2M de prêmio (receita bruta) ao mês em 3 meses revertendo desistências',
+              description:
+                'Saiba como reduzi de 25% para 18,8% as desistências por falta de vistoria do Seguro Auto no pós-vendas.',
+            },
+            {
+              id: 'case-3',
+              href: './case-3-novos-elegiveis-consignado.html',
+              accentColor: '#e6b700',
+              surfaceTint: '#FCF9EB',
+              title:
+                'Melhorei 5x a conversão de pré-elegíveis em 1 mês adicionando R$ 910K de originação',
+              description:
+                'Saiba como elevei de 3% para 15% a taxa de conversão de um público específico do Consignado sem escrever uma linha de código nem alterar regra de negócio',
+            },
+          ],
+        },
+        sobreMim: {
+          title: 'Sobre Mim',
+          location: 'São Paulo, SP, Brasil',
+          paragrafos: [
+            'Product Manager com 7 anos de experiência em Growth, Lifecycle e Go-to-market, com passagens por fintech, insurtech e varejo. Formado em Publicidade e Propaganda (UFRGS), pós-graduado em Gestão de Comunicação Digital (USP).',
+            'Meu diferencial está no domínio conjunto de disciplinas de Produto, Marketing e Growth. Em fintech e insurtech, combino experimentação e dados para identificar a dor do usuário e construir soluções relevantes, crio posicionamento e proposta de valor para acelerar lançamento, adoção e retenção, e otimizo conversão de funil para gerar receita e reduzir CAC.',
+            'Recuperei R$ 1,2M de prêmio bruto por mês no Seguro Auto revertendo desistências, e resgatei R$ 4,4M por ano em leads descartados. No Consignado, aumentei em 5x a conversão de novos elegíveis adicionando R$ 920 mil de originação mensal.',
+            'Lidero projetos multidisciplinares envolvendo Produto, Engenharia, Vendas, Marketing e Customer Success. Atuo por influência sem autoridade formal. Priorizo com dados e business cases baseados em receita e resultado de negócio.',
+          ],
+        },
+        educacao: {
+          title: 'Educação',
+          academica: {
+            title: 'Formação Acadêmica',
+            accentColor: '#250be3',
+            items: [
+              'Pós-graduação: Gestão Integrada de Comunicação Digital nas Empresas (USP)',
+              'Graduação: Comunicação Social, Publicidade e Propaganda (UFRGS)',
+            ],
+          },
+          produto: {
+            title: 'Formações em Produto',
+            accentColor: '#e30b5d',
+            items: [
+              {
+                label: 'Digital Product Leadership',
+                href: 'https://credentials.somostera.com/9687d6ccfcf789780ded743216197372',
+                suffix: ' (Tera)',
+              },
+              {
+                label: 'Product Marketing Manager',
+                href: 'https://credentials.somostera.com/352ea6e3280eaab6179e66d25d6427f4',
+                suffix: ' (Tera)',
+              },
+              {
+                label: 'Registered Scrum Basics',
+                href: 'https://s3.amazonaws.com/scruminc-certs/RSB-0919614',
+                suffix: ' (Agile Education by Scrum)',
+              },
+              {
+                label: 'AI Product Builders (Tera) – ',
+                italicSuffix: 'Em andamento',
+                href: null,
+              },
+            ],
+          },
+        },
+        experiencia: {
+          title: 'Experiência Profissional',
+          blocos: [
+            {
+              id: 'empresas',
+              title: 'Empresas',
+              accentColor: '#e30b5d',
+              items: [
+                'Creditas: 2021 a 2026',
+                'Minuto Seguros: 2019 a 2021',
+                'Walmart.com: 2014 a 2019',
+                'Freelancer de Product Marketing: 2026 até hoje',
+              ],
+            },
+            {
+              id: 'cargos',
+              title: 'Cargos',
+              accentColor: '#250be3',
+              items: [
+                'Product Manager (Growth, CRM e Lifecycle), 4 anos',
+                'Product Marketing Manager Especialista, 2 anos',
+                'Coordenador de Marketing, 5 anos',
+                'Freelancer de Product Marketing Manager, 1 ano',
+              ],
+            },
+            {
+              id: 'segmentos',
+              title: 'Segmentos de Atuação',
+              accentColor: '#e6b700',
+              items: [
+                'Fintech: Crédito Consignado (privado), Auto Equity, Home Equity, Financiamento Imobiliário, Fiança Locatícia',
+                'Insurtech: Seguro Auto (da venda ao pós-venda), Residencial, Viagem, Vida e Saúde (B2B)',
+                'Varejo e e-commerce: Walmart.com',
+                'Modelos B2C, B2B e B2B2C, marketplaces, seguradoras, corretores (seguros e imóveis), correspondentes bancários.',
+              ],
+            },
+          ],
+        },
+        habilidades: {
+          title: 'Habilidades e Ferramentas',
+          hardSkills: {
+            title: 'Hard Skills',
+            accentColor: '#e30b5d',
+            items: [
+              'Product Management: Product Discovery, User Experience, priorização (RICE e MoSCoW), OKRs, opportunity sizing e business case',
+              'Product Marketing e Go-to-market: posicionamento, proposta de valor, messaging, ICP, Buyer Personas, GTM, jornada de aquisição, retenção e expansão, Sales Enablement e análise competitiva',
+              'Growth e Customer Lifecycle: teste A/B, experimentação, otimização de funil, ativação, retenção e redução de CAC',
+              'Marketing: estratégia de marketing, conteúdo, SEO, Branding e social media',
+              'Inteligência Artificial, Dados e Tecnologia',
+              'Gestão: gestão de pessoas, projetos e metodologias ágeis (Scrum e Kanban)',
+            ],
+          },
+          softSkills: {
+            title: 'Soft Skills',
+            accentColor: '#250be3',
+            items: [
+              'Influência sem autoridade',
+              'Gestão de stakeholders, de times de analistas a lideranças e VPs',
+              'Comunicação executiva e colaborativa',
+              'Liderança inspiracional e desenvolvimento de equipe',
+              'Orientação a dados e a resultado de negócio',
+              'Curiosidade sobre o cliente e senso de dono',
+              'Inteligência Emocional e Social',
+              'Pensamento Crítico',
+              'Flexibilidade Cognitiva',
+              'Colaboração cross-functional',
+            ],
+          },
+          ferramentas: {
+            title: 'Ferramentas',
+            accentColor: '#e6b700',
+            items: [
+              'Gestão e Documentação: Jira (Atlassian) e Confluence',
+              'CRM e Lifecycle: Braze, Salesforce Marketing Cloud, Customer.io e Twilio SendGrid',
+              'Analytics e Dados: Amplitude, Google Analytics, Segment e SQL',
+              'BI e Dashboards: Tableau, Amazon QuickSight e Power BI',
+              'Google Sheets, Excel e PowerPoint',
+              'Notion, Trello e Miro',
+            ],
+          },
+        },
+      };
+
+      /* ==========================================================================
+         HOOK UTILITÁRIO: IntersectionObserver para reveal suave ao rolar
+         ========================================================================== */
+      function useRevealOnScroll() {
+        const ref = useRef(null);
+        const [visible, setVisible] = useState(false);
+
+        useEffect(() => {
+          const el = ref.current;
+          if (!el) return;
+
+          const prefersReduced =
+            window.matchMedia &&
+            window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+          if (prefersReduced || typeof IntersectionObserver === 'undefined') {
+            setVisible(true);
+            return;
+          }
+
+          const observer = new IntersectionObserver(
+            (entries) => {
+              entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                  setVisible(true);
+                  observer.unobserve(entry.target);
+                }
+              });
+            },
+            { threshold: 0.08, rootMargin: '0px 0px -32px 0px' }
+          );
+
+          observer.observe(el);
+          return () => observer.disconnect();
+        }, []);
+
+        return [ref, visible];
+      }
+
+      function RevealBlock({ children, className = '' }) {
+        const [ref, visible] = useRevealOnScroll();
+        return (
+          <div
+            ref={ref}
+            className={`reveal-section ${visible ? 'is-visible' : ''} ${className}`}
+          >
+            {children}
+          </div>
+        );
+      }
+
+      /* ==========================================================================
+         COMPONENTE: Header (não fixo, rola junto com a página)
+         ========================================================================== */
+      function Header({ authorName, navItems }) {
+        return (
+          <header id="topo" className="w-full border-b border-hairline bg-canvas">
+            <div className="h-[3px] w-full flex" aria-hidden="true">
+              <span className="flex-1 bg-accent-pink" />
+              <span className="flex-1 bg-accent-blue" />
+              <span className="flex-1 bg-accent-yellow" />
+            </div>
+
+            <div className="mx-auto flex max-w-container items-center justify-between gap-8 px-5 py-6 sm:px-8 md:px-10 md:py-7">
+              <a
+                href="#topo"
+                className="font-display text-[1.125rem] font-bold tracking-[-0.02em] text-ink whitespace-nowrap shrink-0"
+              >
+                {authorName}
+              </a>
+
+              <nav
+                aria-label="Navegação principal"
+                className="hidden md:flex items-center gap-6 lg:gap-7"
+              >
+                {navItems.map((item) => (
+                  <a
+                    key={item.href}
+                    href={item.href}
+                    style={{ '--link-accent': item.color }}
+                    className="link-underline font-body text-[0.9375rem] text-ink-secondary transition-colors duration-ui hover:text-ink whitespace-nowrap shrink-0"
+                  >
+                    {item.label}
+                  </a>
+                ))}
+              </nav>
+            </div>
+          </header>
+        );
+      }
+
+      /* ==========================================================================
+         COMPONENTE: HomeHero (Título, Subtítulo com sublinhados coloridos, Botões e Foto)
+         ========================================================================== */
+      function HomeHero({ hero, location, photoSrc, photoAlt }) {
+        const [imgFailed, setImgFailed] = useState(false);
+
+        const getButtonClasses = (variant) => {
+          const base =
+            'inline-flex items-center justify-center rounded-md border border-ink bg-canvas px-5 py-3 font-body text-[0.9375rem] font-medium text-ink transition-all duration-ui whitespace-nowrap shrink-0';
+          if (variant === 'primary') {
+            return `${base} hover:bg-accent-pink hover:border-accent-pink hover:text-white`;
+          }
+          if (variant === 'secondary-blue') {
+            return `${base} hover:bg-accent-blue hover:border-accent-blue hover:text-white`;
+          }
+          return `${base} hover:bg-accent-yellow hover:border-accent-yellow hover:text-ink`;
+        };
+
+        return (
+          <section className="mx-auto max-w-container px-5 pt-12 pb-16 sm:px-8 md:px-10 md:pt-20 md:pb-24">
+            <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-12">
+              {/* Coluna esquerda: Tipografia e CTAs */}
+              <div className="lg:col-span-7">
+                <h1
+                  className="font-display text-[2.75rem] font-bold leading-[1.04] tracking-[-0.035em] text-ink sm:text-[3.5rem] md:text-[4.25rem]"
+                  style={{ textWrap: 'balance' }}
+                >
+                  {hero.title}
+                </h1>
+
+                <p className="mt-[10px] mb-[50px] font-display text-[1.25rem] font-bold leading-[1.3] tracking-[-0.015em] text-ink sm:text-[1.5rem] md:text-[1.625rem]">
+                  Product Manager
+                </p>
+
+                <p className="mt-2 font-display text-[22px] font-bold leading-[1.4] tracking-[-0.015em] text-ink md:mt-2.5">
+                  <span className="underline-accent underline-pink">
+                    Produto
+                  </span>
+                  <span className="mx-2 font-body font-normal text-ink-muted">
+                    +
+                  </span>
+                  <span className="underline-accent underline-blue">
+                    Marketing
+                  </span>
+                  <span className="mx-2 font-body font-normal text-ink-muted">
+                    +
+                  </span>
+                  <span className="underline-accent underline-yellow">
+                    Growth
+                  </span>
+                </p>
+
+                <p className="mt-7 max-w-[52ch] font-body text-[1.0625rem] leading-[1.68] text-ink-secondary sm:text-[1.1875rem] md:mt-8 md:text-[1.25rem]">
+                  {hero.destaque}
+                </p>
+
+                <p className="mt-4 font-body text-[0.9375rem] font-medium text-ink-muted">
+                  {location}
+                </p>
+
+                <div className="mt-8 flex flex-wrap items-center gap-3 sm:gap-3.5 md:mt-9">
+                  {hero.buttons.map((btn) => (
+                    <a
+                      key={btn.label}
+                      href={btn.href}
+                      target={btn.external ? '_blank' : undefined}
+                      rel={btn.external ? 'noopener noreferrer' : undefined}
+                      className={getButtonClasses(btn.variant)}
+                    >
+                      {btn.label}
+                    </a>
+                  ))}
+                </div>
+              </div>
+
+              {/* Coluna direita: Foto do Leandro com grafismos de canto iguais */}
+              <div className="lg:col-span-5 flex justify-center lg:justify-end">
+                <div className="relative w-full max-w-[360px] sm:max-w-[390px]">
+                  <div
+                    aria-hidden="true"
+                    className="absolute -left-3 -top-3 h-10 w-10 rounded-sm bg-accent-yellow"
+                  />
+                  <div
+                    aria-hidden="true"
+                    className="absolute -right-3 -top-3 h-10 w-10 rounded-sm bg-accent-blue"
+                  />
+                  <div
+                    aria-hidden="true"
+                    className="absolute -right-3 -bottom-3 h-10 w-10 rounded-sm bg-accent-pink"
+                  />
+
+                  <div className="relative aspect-[4/5] w-full overflow-hidden rounded-lg border border-ink/10 bg-surface">
+                    {!imgFailed ? (
+                      <img
+                        src={photoSrc}
+                        alt={photoAlt}
+                        referrerPolicy="no-referrer"
+                        onError={() => setImgFailed(true)}
+                        className="h-full w-full object-cover object-top"
+                      />
+                    ) : (
+                      <div className="flex h-full w-full items-center justify-center bg-surface px-6 text-center">
+                        <span className="font-display text-[1.5rem] font-bold text-ink">
+                          {photoAlt}
+                        </span>
+                      </div>
+                    )}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+        );
+      }
+
+      /* ==========================================================================
+         COMPONENTE: SectionHeading (Cabeçalho padrão de bloco com traço colorido)
+         ========================================================================== */
+      function SectionHeading({ title, subtitle, color }) {
+        return (
+          <div className="mb-9 md:mb-11">
+            <span
+              aria-hidden="true"
+              className="mb-4 block h-[4px] w-10"
+              style={{ backgroundColor: color }}
+            />
+            <h2
+              className="font-display text-[1.875rem] font-bold leading-[1.15] tracking-[-0.025em] text-ink md:text-[2.375rem]"
+              style={{ textWrap: 'balance' }}
+            >
+              {title}
+            </h2>
+            {subtitle && (
+              <p className="mt-3.5 max-w-[60ch] font-body text-[1rem] leading-[1.65] text-ink-secondary md:text-[1.125rem]">
+                {subtitle}
+              </p>
+            )}
+          </div>
+        );
+      }
+
+      /* ==========================================================================
+         COMPONENTE: CasesDeSucesso (Cards clicáveis com links para os 3 cases)
+         ========================================================================== */
+      function CasesDeSucesso({ data }) {
+        return (
+          <RevealBlock>
+            <section
+              id="cases"
+              className="border-t border-hairline bg-canvas py-16 md:py-24"
+            >
+              <div className="mx-auto max-w-container px-5 sm:px-8 md:px-10">
+                <SectionHeading
+                  title={data.title}
+                  subtitle={data.subtitle}
+                  color="#e30b5d"
+                />
+
+                <div className="grid grid-cols-1 gap-6 md:grid-cols-3 md:items-stretch">
+                  {data.items.map((item) => (
+                    <a
+                      key={item.id}
+                      href={item.href}
+                      style={{
+                        backgroundColor: item.surfaceTint,
+                      }}
+                      className="group flex flex-col justify-between overflow-hidden rounded-lg border border-hairline transition-all duration-ui hover:-translate-y-1 hover:border-ink"
+                    >
+                      <div
+                        className="h-[5px] w-full shrink-0"
+                        style={{ backgroundColor: item.accentColor }}
+                        aria-hidden="true"
+                      />
+
+                      <div className="flex flex-1 flex-col justify-between p-6 md:p-7">
+                        <div>
+                          <span
+                            aria-hidden="true"
+                            className="mb-5 block h-[3px] w-7"
+                            style={{ backgroundColor: item.accentColor }}
+                          />
+                          <h3 className="font-display text-[1.25rem] font-bold leading-[1.28] tracking-[-0.02em] text-ink md:text-[1.375rem]">
+                            {item.title}
+                          </h3>
+                          <p className="mt-4 font-body text-[0.9375rem] leading-[1.62] text-ink-secondary md:text-[1rem]">
+                            {item.description}
+                          </p>
+                        </div>
+
+                        <div className="mt-8 flex items-center justify-end">
+                          <span
+                            aria-hidden="true"
+                            className="inline-block font-display text-[1.25rem] font-bold transition-transform duration-ui group-hover:translate-x-1"
+                            style={{ color: item.accentColor }}
+                          >
+                            &rarr;
+                          </span>
+                        </div>
+                      </div>
+                    </a>
+                  ))}
+                </div>
+              </div>
+            </section>
+          </RevealBlock>
+        );
+      }
+
+      /* ==========================================================================
+         COMPONENTE: SobreMim (Bloco editorial com composição geométrica colorida)
+         ========================================================================== */
+      function SobreMim({ data }) {
+        return (
+          <RevealBlock>
+            <section
+              id="sobre-mim"
+              className="border-y border-hairline bg-surface py-16 md:py-24"
+            >
+              <div className="mx-auto max-w-container px-5 sm:px-8 md:px-10">
+                <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
+                  <div className="lg:col-span-4 flex flex-col justify-between">
+                    <div>
+                      <span
+                        aria-hidden="true"
+                        className="mb-4 block h-[4px] w-10 bg-accent-blue"
+                      />
+                      <h2 className="font-display text-[1.875rem] font-bold leading-[1.15] tracking-[-0.025em] text-ink md:text-[2.375rem]">
+                        {data.title}
+                      </h2>
+                    </div>
+
+                    {/* Grafismo geométrico moderno em cores sólidas */}
+                    <div
+                      aria-hidden="true"
+                      className="mt-10 hidden lg:block"
+                    >
+                      <svg
+                        width="160"
+                        height="96"
+                        viewBox="0 0 160 96"
+                        fill="none"
+                        xmlns="http://www.w3.org/2000/svg"
+                      >
+                        <rect x="0" y="0" width="64" height="64" fill="#e30b5d" />
+                        <circle cx="96" cy="64" r="32" fill="#250be3" />
+                        <rect x="96" y="0" width="64" height="24" fill="#e6b700" />
+                        <rect x="0" y="76" width="44" height="4" fill="#0A0A0A" />
+                      </svg>
+                    </div>
+                  </div>
+
+                  <div className="lg:col-span-8">
+                    <div className="max-w-reading space-y-5">
+                      {data.paragrafos.map((paragrafo, index) => (
+                        <p
+                          key={index}
+                          className="font-body text-[1rem] leading-[1.7] text-ink-body md:text-[1.0625rem] md:leading-[1.72]"
+                        >
+                          {paragrafo}
+                        </p>
+                      ))}
+                    </div>
+
+                    {/* Versão compacta do grafismo geométrico para mobile */}
+                    <div
+                      aria-hidden="true"
+                      className="mt-8 flex items-center gap-2 lg:hidden"
+                    >
+                      <span className="block h-3 w-3 bg-accent-pink" />
+                      <span className="block h-3 w-3 rounded-full bg-accent-blue" />
+                      <span className="block h-3 w-8 bg-accent-yellow" />
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </section>
+          </RevealBlock>
+        );
+      }
+
+      /* ==========================================================================
+         COMPONENTE: Educacao (Formação Acadêmica + Formações em Produto com links)
+         ========================================================================== */
+      function Educacao({ data }) {
+        return (
+          <RevealBlock>
+            <section
+              id="educacao"
+              className="bg-canvas py-16 md:py-24"
+            >
+              <div className="mx-auto max-w-container px-5 sm:px-8 md:px-10">
+                <SectionHeading title={data.title} color="#e6b700" />
+
+                <div className="grid grid-cols-1 gap-6 md:grid-cols-2 md:items-stretch">
+                  {/* Formação Acadêmica */}
+                  <div className="overflow-hidden rounded-lg border border-hairline bg-canvas">
+                    <div
+                      className="h-[5px] w-full"
+                      style={{ backgroundColor: data.academica.accentColor }}
+                      aria-hidden="true"
+                    />
+                    <div className="p-6 md:p-8">
+                      <h3 className="font-display text-[1.25rem] font-bold tracking-[-0.02em] text-ink md:text-[1.375rem]">
+                        {data.academica.title}
+                      </h3>
+                      <ul className="mt-6 space-y-4">
+                        {data.academica.items.map((item, idx) => (
+                          <li
+                            key={idx}
+                            className="flex items-start gap-3 font-body text-[1rem] leading-[1.6] text-ink-body"
+                          >
+                            <span
+                              aria-hidden="true"
+                              className="mt-[0.65em] block h-[3px] w-3.5 shrink-0"
+                              style={{ backgroundColor: data.academica.accentColor }}
+                            />
+                            <span>{item}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </div>
+
+                  {/* Formações em Produto */}
+                  <div className="overflow-hidden rounded-lg border border-hairline bg-canvas">
+                    <div
+                      className="h-[5px] w-full"
+                      style={{ backgroundColor: data.produto.accentColor }}
+                      aria-hidden="true"
+                    />
+                    <div className="p-6 md:p-8">
+                      <h3 className="font-display text-[1.25rem] font-bold tracking-[-0.02em] text-ink md:text-[1.375rem]">
+                        {data.produto.title}
+                      </h3>
+                      <ul className="mt-6 space-y-4">
+                        {data.produto.items.map((item, idx) => (
+                          <li
+                            key={idx}
+                            className="flex items-start gap-3 font-body text-[1rem] leading-[1.6] text-ink-body"
+                          >
+                            <span
+                              aria-hidden="true"
+                              className="mt-[0.65em] block h-[3px] w-3.5 shrink-0"
+                              style={{ backgroundColor: data.produto.accentColor }}
+                            />
+                            <span>
+                              {item.href ? (
+                                <>
+                                  <a
+                                    href={item.href}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    style={{ '--link-accent': data.produto.accentColor }}
+                                    className="link-underline text-ink underline decoration-hairline underline-offset-4 transition-colors duration-ui hover:text-accent-pink"
+                                  >
+                                    {item.label}
+                                  </a>
+                                  {item.suffix}
+                                </>
+                              ) : (
+                                <>
+                                  {item.label}
+                                  <em>{item.italicSuffix}</em>
+                                </>
+                              )}
+                            </span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </section>
+          </RevealBlock>
+        );
+      }
+
+      /* ==========================================================================
+         COMPONENTE: ExperienciaProfissional (Empresas, Cargos e Segmentos)
+         ========================================================================== */
+      function ExperienciaProfissional({ data }) {
+        return (
+          <RevealBlock>
+            <section
+              id="experiencia"
+              className="border-t border-hairline bg-surface py-16 md:py-24"
+            >
+              <div className="mx-auto max-w-container px-5 sm:px-8 md:px-10">
+                <SectionHeading title={data.title} color="#e30b5d" />
+
+                <div className="grid grid-cols-1 gap-6 lg:grid-cols-3 lg:items-stretch">
+                  {data.blocos.map((bloco) => (
+                    <div
+                      key={bloco.id}
+                      className="overflow-hidden rounded-lg border border-hairline bg-canvas"
+                    >
+                      <div
+                        className="h-[5px] w-full"
+                        style={{ backgroundColor: bloco.accentColor }}
+                        aria-hidden="true"
+                      />
+                      <div className="p-6 md:p-7">
+                        <h3 className="font-display text-[1.25rem] font-bold tracking-[-0.02em] text-ink">
+                          {bloco.title}
+                        </h3>
+                        <ul className="mt-5 space-y-3.5">
+                          {bloco.items.map((item, idx) => (
+                            <li
+                              key={idx}
+                              className="flex items-start gap-3 font-body text-[0.9375rem] leading-[1.6] text-ink-body md:text-[1rem]"
+                            >
+                              <span
+                                aria-hidden="true"
+                                className="mt-[0.65em] block h-[3px] w-3 shrink-0"
+                                style={{ backgroundColor: bloco.accentColor }}
+                              />
+                              <span>{item}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </section>
+          </RevealBlock>
+        );
+      }
+
+      /* ==========================================================================
+         COMPONENTE: Habilidades (Hard Skills, Soft Skills e Ferramentas em 3 colunas)
+         ========================================================================== */
+      function Habilidades({ data }) {
+        const blocos = [
+          { id: 'hard-skills', ...data.hardSkills },
+          { id: 'soft-skills', ...data.softSkills },
+          { id: 'ferramentas', ...data.ferramentas },
+        ];
+
+        return (
+          <RevealBlock>
+            <section
+              id="habilidades"
+              className="border-t border-hairline bg-canvas py-16 md:py-24"
+            >
+              <div className="mx-auto max-w-container px-5 sm:px-8 md:px-10">
+                <SectionHeading title={data.title} color="#250be3" />
+
+                <div className="grid grid-cols-1 gap-6 lg:grid-cols-3 lg:items-stretch">
+                  {blocos.map((bloco) => (
+                    <div
+                      key={bloco.id}
+                      className="overflow-hidden rounded-lg border border-hairline bg-surface"
+                    >
+                      <div
+                        className="h-[5px] w-full"
+                        style={{ backgroundColor: bloco.accentColor }}
+                        aria-hidden="true"
+                      />
+                      <div className="p-6 md:p-7">
+                        <h3 className="font-display text-[1.25rem] font-bold tracking-[-0.02em] text-ink">
+                          {bloco.title}
+                        </h3>
+                        <ul className="mt-5 space-y-3.5">
+                          {bloco.items.map((item, idx) => (
+                            <li
+                              key={idx}
+                              className="flex items-start gap-3 font-body text-[0.9375rem] leading-[1.6] text-ink-body md:text-[1rem]"
+                            >
+                              <span
+                                aria-hidden="true"
+                                className="mt-[0.65em] block h-[3px] w-3 shrink-0"
+                                style={{ backgroundColor: bloco.accentColor }}
+                              />
+                              <span>{item}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </section>
+          </RevealBlock>
+        );
+      }
+
+      /* ==========================================================================
+         COMPONENTE: Footer (Mesmo padrão dos cases + faixa tricolor sutil na base)
+         ========================================================================== */
+      function Footer({ authorName, roleTitle, backToTopLabel }) {
+        const handleScrollTop = () => {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        };
+
+        return (
+          <footer className="border-t border-hairline bg-canvas">
+            <div className="mx-auto flex max-w-container flex-wrap items-center justify-between gap-4 px-5 py-10 sm:px-8 md:px-10 md:py-12">
+              <div className="flex flex-wrap items-baseline gap-x-3 gap-y-0.5">
+                <span className="font-display text-[1rem] font-bold tracking-[-0.02em] text-ink">
+                  {authorName}
+                </span>
+                <span className="font-body text-[0.875rem] text-ink-muted">
+                  {roleTitle}
+                </span>
+              </div>
+
+              <button
+                type="button"
+                onClick={handleScrollTop}
+                className="inline-flex items-center gap-2 rounded-md border border-ink bg-canvas px-5 py-2.5 font-body text-[0.875rem] font-medium text-ink transition-colors duration-ui hover:bg-ink hover:text-white whitespace-nowrap shrink-0"
+              >
+                {backToTopLabel}
+                <span aria-hidden="true">&uarr;</span>
+              </button>
+            </div>
+            <div className="h-[4px] w-full flex" aria-hidden="true">
+              <span className="flex-1 bg-accent-pink" />
+              <span className="flex-1 bg-accent-blue" />
+              <span className="flex-1 bg-accent-yellow" />
+            </div>
+          </footer>
+        );
+      }
+
+      /* ==========================================================================
+         APLICAÇÃO PRINCIPAL
+         ========================================================================== */
+      function App() {
+        return (
+          <div className="min-h-screen bg-canvas text-ink">
+            <Header
+              authorName={SITE_CONFIG.authorName}
+              navItems={SITE_CONFIG.navItems}
+            />
+
+            <main>
+              <HomeHero
+                hero={HOME_DATA.hero}
+                location={HOME_DATA.sobreMim.location}
+                photoSrc={SITE_CONFIG.photoSrc}
+                photoAlt={SITE_CONFIG.photoAlt}
+              />
+
+              <CasesDeSucesso data={HOME_DATA.cases} />
+
+              <SobreMim data={HOME_DATA.sobreMim} />
+
+              <Educacao data={HOME_DATA.educacao} />
+
+              <ExperienciaProfissional data={HOME_DATA.experiencia} />
+
+              <Habilidades data={HOME_DATA.habilidades} />
+            </main>
+
+            <Footer
+              authorName={SITE_CONFIG.authorName}
+              roleTitle={SITE_CONFIG.roleTitle}
+              backToTopLabel={SITE_CONFIG.backToTopLabel}
+            />
+          </div>
+        );
+      }
+
+      const rootElement = document.getElementById('root');
+      const root = ReactDOM.createRoot(rootElement);
+      root.render(<App />);
+    </script>
+  </body>
+</html>

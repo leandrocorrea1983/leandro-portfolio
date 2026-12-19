@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Leandro Corrêa | Product Manager</title>
+    <meta
+      name="description"
+      content="Case de Product Management: Adicionei R$ 370K de prêmio (receita bruta) ao mês em 6 meses reativando leads descartados de Seguro Auto na Minuto Seguros."
+    />
+    <meta property="og:title" content="Leandro Corrêa | Product Manager" />
+    <meta
+      property="og:description"
+      content="Como fiz o resgate de 3,5% dos leads descartados de Seguro Auto virar nova fonte de receita para a BU."
+    />
+    <meta property="og:type" content="article" />
+
+    <!-- Fonte Satoshi (700 e 900) via Fontshare -->
+    <link rel="preconnect" href="https://api.fontshare.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://api.fontshare.com/v2/css?f[]=satoshi@700,900&display=swap"
+    />
+
+    <!-- Tailwind Play CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Configuração centralizada de tokens no Tailwind -->
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              canvas: '#FFFFFF',
+              ink: '#0A0A0A',
+              'ink-body': '#171717',
+              'ink-secondary': '#525252',
+              'ink-muted': '#737373',
+              surface: '#FAFAFA',
+              hairline: '#E5E5E5',
+              accent: {
+                pink: '#e30b5d',
+                blue: '#250be3',
+                yellow: '#e6b700',
+              },
+            },
+            fontFamily: {
+              display: ['Satoshi', '"Helvetica Neue"', 'Helvetica', 'Arial', 'sans-serif'],
+              body: ['"Helvetica Neue"', 'Helvetica', 'Arial', 'sans-serif'],
+            },
+            maxWidth: {
+              container: '1100px',
+              reading: '68ch',
+            },
+            transitionDuration: {
+              ui: '200ms',
+            },
+          },
+        },
+      };
+    </script>
+
+    <!-- Estilos base globais, variáveis CSS e regras de acessibilidade/animação -->
+    <style>
+      :root {
+        --color-bg: #ffffff;
+        --color-ink: #0a0a0a;
+        --color-ink-body: #171717;
+        --color-ink-secondary: #525252;
+        --color-ink-muted: #737373;
+        --color-surface: #fafafa;
+        --color-hairline: #e5e5e5;
+        --color-accent-pink: #e30b5d;
+        --color-accent-blue: #250be3;
+        --color-accent-yellow: #e6b700;
+        --font-display: 'Satoshi', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+        --font-body: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+      }
+
+      html {
+        scroll-behavior: smooth;
+        background-color: var(--color-bg);
+        color: var(--color-ink);
+        font-family: var(--font-body);
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
+
+      body {
+        margin: 0;
+        background-color: var(--color-bg);
+        color: var(--color-ink);
+        overflow-x: hidden;
+      }
+
+      h1,
+      h2,
+      .font-display {
+        font-family: var(--font-display);
+        font-weight: 700;
+      }
+
+      /* Foco visível para navegação por teclado e acessibilidade */
+      a:focus-visible,
+      button:focus-visible {
+        outline: 2px solid var(--color-ink);
+        outline-offset: 4px;
+        border-radius: 2px;
+      }
+
+      /* Animação discreta de entrada ao rolar */
+      .reveal-section {
+        opacity: 0;
+        transform: translateY(16px);
+        transition: opacity 480ms cubic-bezier(0.16, 1, 0.3, 1),
+          transform 480ms cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      .reveal-section.is-visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      /* Sublinhado colorido para disciplinas (mesmo padrão do Hero da Home) */
+      .underline-accent {
+        display: inline-block;
+        padding-bottom: 2px;
+        background-repeat: no-repeat;
+        background-position: 0 92%;
+        background-size: 100% 3px;
+      }
+
+      .underline-pink {
+        background-image: linear-gradient(var(--color-accent-pink), var(--color-accent-pink));
+      }
+
+      .underline-blue {
+        background-image: linear-gradient(var(--color-accent-blue), var(--color-accent-blue));
+      }
+
+      .underline-yellow {
+        background-image: linear-gradient(var(--color-accent-yellow), var(--color-accent-yellow));
+      }
+
+      /* Sublinhado animado suave nos links de texto */
+      .link-underline {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+      }
+
+      .link-underline::after {
+        content: '';
+        position: absolute;
+        left: 0;
+        bottom: -3px;
+        width: 100%;
+        height: 1.5px;
+        background-color: var(--color-accent-pink);
+        transform: scaleX(0);
+        transform-origin: right center;
+        transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      .link-underline:hover::after,
+      .link-underline:focus-visible::after {
+        transform: scaleX(1);
+        transform-origin: left center;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+        .reveal-section {
+          opacity: 1;
+          transform: none;
+          transition: none;
+        }
+        .link-underline::after {
+          transition: none;
+        }
+      }
+    </style>
+
+    <!-- React 18 UMD + Babel Standalone via CDN -->
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  </head>
+
+  <body>
+    <div id="root"></div>
+
+    <script type="text/babel">
+      const { useEffect, useRef, useState } = React;
+
+      /* ==========================================================================
+         DADOS DO SITE E DO CASE (centralizados para replicação em novas páginas)
+         ========================================================================== */
+      const SITE_CONFIG = {
+        authorName: 'Leandro Corrêa',
+        roleTitle: 'Product Manager',
+        backLinkLabel: 'Voltar para home',
+        backLinkHref: './index.html',
+        backToTopLabel: 'Voltar ao topo',
+      };
+
+      const CASE_DATA = {
+        title:
+          'Adicionei R$ 370K de prêmio (receita bruta) ao mês em 6 meses reativando leads descartados',
+        subtitle:
+          'Como fiz o resgate de 3,5% dos leads descartados de Seguro Auto virar nova fonte de receita para a BU',
+        fichaTecnica: [
+          { label: 'Empresa', value: 'Minuto Seguros' },
+          { label: 'Cargo', value: 'Product Marketing Manager Especialista' },
+          { label: 'Período', value: '2024' },
+          { label: 'Autor', value: 'Leandro Silveira Corrêa' },
+        ],
+        resumo: [
+          'Na Minuto Seguros, cerca de 90% dos leads de Seguro Auto cotavam e não fechavam, e a corretora perdia mídia já paga.',
+          'Neste contexto, fui responsável por liderar uma estratégia de comunicação com o objetivo de recuperar parte desses leads e reduzir o desperdício.',
+          'Para isso, fiz um discovery onde analisei uma base de ~700 mil leads, segmentei clusters por valor do automóvel e plano cotado, e usei a taxa de conversão dos clusters que já convertiam para estimar o potencial dos demais. Estruturei um business case com opportunity sizing do potencial de receita, validado em testes AB, para conseguir a priorização de Produto e Engenharia. Lancei um MVP com jornada personalizada por e-mail, WhatsApp e SMS e depois refinei mensageria e segmentação.',
+          'O MVP foi lançado seis meses após o início do planejamento. A taxa de regresso foi de 3,5% (target inicial: 0,5%) e chegou a 4,9% nas réguas com CTA de WhatsApp. O projeto gerou R$ 370 K de prêmio adicional por mês, somando R$ 4,4 milhões por ano, e reduziu o custo efetivo de aquisição em 4,3%.',
+        ],
+        resultadosTitulo: 'Resultados em Destaque',
+        resultados: [
+          {
+            valor: 'R$ 370K',
+            descricao: 'prêmio bruto mensal adicionado',
+            accentColor: '#e30b5d',
+            shape: 'bar',
+          },
+          {
+            valor: '3,5%',
+            descricao: 'taxa de resgate dos leads descartados',
+            accentColor: '#250be3',
+            shape: 'bar',
+          },
+          {
+            valor: '-4,3%',
+            descricao: 'redução do CAC',
+            accentColor: '#e6b700',
+            shape: 'bar',
+          },
+        ],
+        secoes: [
+          {
+            id: 'abertura',
+            titulo: null,
+            accentColor: null,
+            paragrafos: [
+              'O público de Seguro Auto são homens e mulheres, maiores de 18 anos, proprietários de automóvel em todo o Brasil, que usam o carro principalmente para lazer e também para ir ao trabalho. Quem busca este produto tem preocupações claras: proteção contra roubo e furto do veículo, acidentes de trânsito e danos causados a terceiros.',
+              'O recorte do case é o lead descartado: quem fez uma cotação, viu os preços e não fechou. Não é um lead desinteressado, e sim em consideração, porque a cotação continua válida e ele segue com dúvidas sobre o produto. No dia a dia, ele compara preços, seguradoras e planos, consulta amigos e família e, na maioria das vezes, acaba adiando a decisão.',
+              'Como quem cota quase nunca compra na primeira visita (até 90% dos leads têm esse comportamento), o contato esfria quando ele ainda poderia fechar, sem receber uma comunicação que o ajude a decidir. Para o negócio, é um lead já pago em mídia que se perde.',
+              'Fiz o discovery antes de desenhar qualquer solução, cruzando dados e escuta. Analisei uma base de ~700 mil leads dos últimos 12 meses, segmentada em clusters (por valor do carro e planos cotados), e vi que cada cluster convertia de forma diferente. Durante seis semanas, conduzi 1:1s semanais com Vendas e CX para entender a abordagem utilizada no atendimento consultivo, o pitch de vendas usado com cada cluster e as tentativas de contato realizadas antes do descarte. Também ouvi mais de 30 gravações de atendimento com leads reais, para entender dúvidas e objeções comuns que aparecem na jornada de venda consultiva.',
+              'Os motivos recorrentes para não fechar foram objeções como a impressão de preço alto do seguro, a necessidade de economizar e a falta de entendimento de como o seguro funciona. Esse padrão mudou a pergunta que eu me fazia com este projeto, de "como mandar mais mensagens?" para "qual mensagem, com qual oferta e para qual perfil?".',
+              'Decidi colocar o cliente no centro da estratégia criando uma comunicação personalizada por cluster e por status do lead, além de adicionar uma facilidade de atendimento com uma opção de continuar a negociação pelo WhatsApp.',
+            ],
+          },
+          {
+            id: 'desafios-e-priorizacao',
+            titulo: 'Desafios e Priorização',
+            accentColor: '#e30b5d',
+            paragrafos: [
+              'O desafio era reduzir o desperdício de mídia paga com leads que cotam e não fecham. Com uma captação de 50 mil leads por mês a um CPL de R$ 30 e até 90% de leads descartados, isso representava R$ 1,35 milhão por mês gastos em leads sem retorno. Foi neste contexto que recebi o desafio de liderar uma estratégia de comunicação para atacar esse problema.',
+              'O discovery mostrou que a causa raiz não era volume de mensagens, e sim falta de relevância por perfil e momento. Além disso, havia ainda um bloqueio estrutural a ser superado: as bases de leads estavam em stacks de tecnologia diferentes, o que inviabilizava uma régua personalizada sem desenvolvimento de Produto e Engenharia, cujo backlog já era grande.',
+              'Por isso, defini que a primeira frente para ganhar priorização no roadmap de Produto e Tecnologia seria usar dados reais para provar o potencial de receita do projeto.',
+              'Sem autoridade formal sobre Produto e Engenharia e seu backlog, minha saída foi construir um business case como argumento de priorização. Após investigar o estado atual do funil de conversão, usei opportunity sizing como framework: apliquei a taxa de conversão dos clusters que já convertiam aos que não convertiam, estimando assim a quantidade de leads recuperáveis e o prêmio potencial. Por exemplo: um cluster de 4.000 leads descartados, aplicando 0,5% de conversão = 20 vendas; com um ticket médio de R$ 2.800, teríamos R$ 56 mil de receita só nesse cluster.',
+              'Validei essa lógica com testes A/B em vários clusters reais antes até estruturar o business case completo. O argumento central ficou claro: cada lead não resgatado era mídia paga sem retorno mas, devido ao alto volume da operação, até pequenos ganhos como este somavam uma receita final relevante.',
+              'O trade-off foi pedir escopo mínimo de desenvolvimento em troca de receita adicional. Foram três meses defendendo o business case com stakeholders fora da minha liderança, adaptando o argumento a cada um: receita com escopo mínimo para Produto e Tecnologia, e proteção da conversão para Vendas, que temia que a automação prejudicasse o fluxo e pitch dos consultores.',
+            ],
+          },
+          {
+            id: 'execucao',
+            titulo: 'Execução',
+            accentColor: '#250be3',
+            paragrafos: [
+              'Testei três hipóteses: (1) leads com cotação válida responderiam melhor a uma abordagem personalizada ao perfil e à situação; (2) clusters diferentes reagiriam de forma diferente à mesma comunicação; (3) dar a opção de continuar a negociação pelo WhatsApp aumentaria o retorno frente a CTAs tradicionais.',
+              'Os testes A/B mostraram quais argumentos convertem mais: opções de planos e coberturas mais simples, cupom de desconto, possibilidade de agendar dia e horário de ligação com um vendedor e mensagens de urgência ("FOMO", último dia). Em média, esses argumentos tiveram resultados até 15% melhores que os demais testados.',
+              'Estas descobertas direcionaram o MVP, lançado em Agosto/2024: uma jornada de resgate personalizada por e-mail, WhatsApp e SMS, ativada conforme o status do lead descartado (com ou sem atendimento da consultoria), com desenvolvimento mínimo para conectar as bases que destravam personalização. Medi a taxa de regresso por cluster e canal, com tracking de atribuição, e depois refinei mensageria e segmentação, otimizando abertura, CTOR e conversão. Ao longo de todo o projeto, usei ferramentas como o Customer IO (conectando CPD aos eventos de produto via webhook), Sendgrid (templates/layouts de e-mail), Miro (planejamento e brainstorm), e integrações de dados via SQL, Redash e Google Sheets (para criar dashboards de acompanhamento).',
+              'Uma decisão difícil foi configurar a régua para começar somente 2 dias após a cotação. Como a venda consultiva acontece nas primeiras 48 horas, o time de Vendas insistiu que nenhuma mensagem automática fosse enviada nesse período, com receio de prejudicar o pitch. Tive que ceder, pois sem a confiança de Vendas o projeto não avançaria. Assim, alinhei os gatilhos de disparo com o time para proteger a negociação consultiva.',
+              'A simplificação veio em três frentes: usei a conversão dos clusters que já convertiam como proxy para dimensionar a oportunidade, sem modelos complexos; validei com testes A/B antes de pedir desenvolvimento; e lancei um MVP com desenvolvimento mínimo, só o necessário para conectar bases em stacks diferentes. O MVP reduziu o risco da decisão, diminuiu resistências e serviu de vitrine para escalar o projeto e engajar os stakeholders.',
+            ],
+          },
+          {
+            id: 'resultados-impacto-metricas',
+            titulo: 'Resultados, Impacto e Métricas',
+            accentColor: '#e6b700',
+            paragrafos: [
+              'Nas réguas regulares, a taxa de regresso foi de 3,5% sobre o total de leads descartados, +3 p.p. acima do target inicial de 0,5%. Nas réguas com CTA de WhatsApp, chegou a 4,9%. O projeto passou a gerar R$ 370 mil de prêmio adicional por mês a partir do lançamento, somando R$ 4,4 milhões de faturamento anual adicional na BU de Seguros.',
+              'O CAC caiu 4,3% para R$ 287 já no primeiro mês após o lançamento. O CPL permaneceu igual, porque o projeto atuou na alavanca de conversão de lead para venda, e não na de captação. Ou seja, ganhamos eficiência sobre leads que já haviam sido pagos em mídia. O principal objetivo do projeto foi atingido.',
+              'Para o cliente, o impacto foi em melhoria da experiência: receber uma comunicação relevante, adequada às suas necessidades, no momento em que ainda podia fechar, ajudando na sua tomada de decisão.',
+            ],
+          },
+          {
+            id: 'aprendizados',
+            titulo: 'Aprendizados',
+            accentColor: '#e30b5d',
+            paragrafos: [
+              'Para concluir, três aprendizados que aplico até hoje. Primeiro, um business case bem formatado, com opportunity sizing focado em receita, é um ótimo argumento para destravar priorização quando não se tem autoridade formal. Segundo, construir influência passa por entender o que importa para cada stakeholder e usar dados para conseguir o buy-in deles. E terceiro, começar por um MVP tira o risco da decisão, reduz resistências e serve de vitrine para escalar.',
+              'Um insight inesperado foi o desempenho do CTA para WhatsApp, que se mostrou bastante efetivo e por isso adotamos em outros momentos da jornada, fora deste projeto. No mais, o que eu faria diferente seria começar o discovery com Customer Research, com entrevistas diretas com usuários, em vez de apenas ouvir gravações. Isso poderia revelar outros argumentos efetivos além dos que testei. E como próximo passo, o projeto virou referência para refinar outras réguas de comunicação, voltadas a leads com cotação já expirada.',
+            ],
+          },
+        ],
+      };
+
+      /* ==========================================================================
+         HOOK UTILITÁRIO: IntersectionObserver para reveal suave ao rolar
+         ========================================================================== */
+      function useRevealOnScroll() {
+        const ref = useRef(null);
+        const [visible, setVisible] = useState(false);
+
+        useEffect(() => {
+          const el = ref.current;
+          if (!el) return;
+
+          const prefersReduced =
+            window.matchMedia &&
+            window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+          if (prefersReduced || typeof IntersectionObserver === 'undefined') {
+            setVisible(true);
+            return;
+          }
+
+          const observer = new IntersectionObserver(
+            (entries) => {
+              entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                  setVisible(true);
+                  observer.unobserve(entry.target);
+                }
+              });
+            },
+            { threshold: 0.08, rootMargin: '0px 0px -32px 0px' }
+          );
+
+          observer.observe(el);
+          return () => observer.disconnect();
+        }, []);
+
+        return [ref, visible];
+      }
+
+      function RevealBlock({ children, className = '' }) {
+        const [ref, visible] = useRevealOnScroll();
+        return (
+          <div
+            ref={ref}
+            className={`reveal-section ${visible ? 'is-visible' : ''} ${className}`}
+          >
+            {children}
+          </div>
+        );
+      }
+
+      /* ==========================================================================
+         COMPONENTE: Header (não fixo, rola junto com a página)
+         ========================================================================== */
+      function Header({ authorName, roleTitle, backLinkLabel, backLinkHref }) {
+        const handleBackClick = (event) => {
+          if (backLinkHref && backLinkHref.startsWith('#')) {
+            event.preventDefault();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          }
+        };
+
+        return (
+          <header
+            id="topo"
+            className="w-full border-b border-hairline bg-canvas"
+          >
+            <div className="mx-auto flex max-w-container flex-wrap items-baseline justify-between gap-x-6 gap-y-3 px-5 py-7 sm:px-8 md:px-10 md:py-9">
+              <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                <span className="font-display text-[1.125rem] font-bold tracking-[-0.02em] text-ink">
+                  {authorName}
+                </span>
+                <span className="font-body text-[0.9375rem] text-ink-muted">
+                  {roleTitle}
+                </span>
+                <span className="sm:ml-2 font-body text-[0.9375rem] text-ink whitespace-nowrap">
+                  <span className="underline-accent underline-pink">Produto</span>
+                  <span className="mx-1.5 text-ink-muted">+</span>
+                  <span className="underline-accent underline-blue">Marketing</span>
+                  <span className="mx-1.5 text-ink-muted">+</span>
+                  <span className="underline-accent underline-yellow">Growth</span>
+                </span>
+              </div>
+
+              <a
+                href={backLinkHref}
+                onClick={handleBackClick}
+                className="inline-flex items-center gap-2 rounded-md border border-ink bg-canvas px-5 py-2.5 font-body text-[0.875rem] font-medium text-ink transition-colors duration-ui hover:bg-ink hover:text-white whitespace-nowrap shrink-0"
+              >
+                <span aria-hidden="true">&larr;</span>
+                {backLinkLabel}
+              </a>
+            </div>
+          </header>
+        );
+      }
+
+      /* ==========================================================================
+         COMPONENTE: CaseHero (Título H1 e Subtítulo em largura total do container)
+         ========================================================================== */
+      function CaseHero({ title, subtitle }) {
+        return (
+          <section className="mx-auto max-w-container px-5 pt-12 pb-12 sm:px-8 md:px-10 md:pt-20 md:pb-16">
+            <div className="w-full">
+              <h1
+                className="font-display text-[2rem] font-bold leading-[1.12] tracking-[-0.03em] text-ink sm:text-[2.625rem] md:text-[3.125rem]"
+                style={{ textWrap: 'balance' }}
+              >
+                {title}
+              </h1>
+
+              <p className="mt-6 max-w-[60ch] font-body text-[1.0625rem] leading-[1.6] text-ink-secondary sm:text-[1.1875rem] md:mt-7 md:text-[1.25rem]">
+                {subtitle}
+              </p>
+            </div>
+          </section>
+        );
+      }
+
+      /* ==========================================================================
+         COMPONENTE: FichaTecnica (Grid 4 colunas no desktop, 2 no mobile)
+         ========================================================================== */
+      function FichaTecnica({ items }) {
+        return (
+          <section className="mx-auto max-w-container px-5 sm:px-8 md:px-10">
+            <div className="border-y border-hairline py-7 md:py-8">
+              <dl className="grid grid-cols-2 gap-x-6 gap-y-6 md:grid-cols-4 md:gap-x-8">
+                {items.map((item) => (
+                  <div key={item.label}>
+                    <dt className="font-body text-[0.75rem] tracking-[0.02em] text-ink-muted">
+                      {item.label}
+                    </dt>
+                    <dd className="mt-1.5 font-body text-[0.9375rem] font-medium leading-[1.45] text-ink md:text-[1rem]">
+                      {item.value}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+          </section>
+        );
+      }
+
+      /* ==========================================================================
+         COMPONENTE: ResumoDoCase (Texto do resumo com destaque tipográfico sutil)
+         ========================================================================== */
+      function ResumoDoCase({ paragrafos }) {
+        return (
+          <RevealBlock>
+            <section className="mx-auto max-w-container px-5 py-12 sm:px-8 md:px-10 md:py-16">
+              <div className="max-w-reading space-y-5">
+                {paragrafos.map((texto, index) => (
+                  <p
+                    key={index}
+                    className="font-body text-[1.0625rem] leading-[1.68] text-ink md:text-[1.1875rem] md:leading-[1.68]"
+                  >
+                    {texto}
+                  </p>
+                ))}
+              </div>
+            </section>
+          </RevealBlock>
+        );
+      }
+
+      /* ==========================================================================
+         COMPONENTE: ResultadosEmDestaque (Grade de cards sem carrossel)
+         ========================================================================== */
+      function MetricShape({ shape, color }) {
+        if (shape === 'bar') {
+          return (
+            <span
+              aria-hidden="true"
+              className="block h-[3px] w-7"
+              style={{ backgroundColor: color }}
+            />
+          );
+        }
+        if (shape === 'square') {
+          return (
+            <span
+              aria-hidden="true"
+              className="block h-2.5 w-2.5"
+              style={{ backgroundColor: color }}
+            />
+          );
+        }
+        return (
+          <span
+            aria-hidden="true"
+            className="block h-2.5 w-2.5 rounded-full"
+            style={{ backgroundColor: color }}
+          />
+        );
+      }
+
+      function ResultadosEmDestaque({ titulo, resultados }) {
+        return (
+          <RevealBlock>
+            <section className="mx-auto max-w-container px-5 pb-12 sm:px-8 md:px-10 md:pb-16">
+              <div className="border-t border-hairline pt-12 md:pt-14">
+                <h2 className="font-display text-[1.375rem] font-bold tracking-[-0.02em] text-ink md:text-[1.625rem]">
+                  {titulo}
+                </h2>
+
+                <div className="mt-7 grid grid-cols-1 gap-5 md:mt-8 md:grid-cols-3 md:gap-6">
+                  {resultados.map((item, idx) => (
+                    <div
+                      key={idx}
+                      className="flex flex-col justify-between rounded-lg border border-hairline bg-surface p-6 transition-colors duration-ui hover:border-neutral-300 md:p-8"
+                    >
+                      <div className="mb-6 flex h-3 items-center">
+                        <MetricShape shape={item.shape} color={item.accentColor} />
+                      </div>
+
+                      <div>
+                        <p className="font-display text-[2.25rem] font-bold leading-[1.08] tracking-[-0.03em] text-ink tabular-nums md:text-[2.625rem]">
+                          {item.valor}
+                        </p>
+                        <p className="mt-3 font-body text-[0.9375rem] leading-[1.5] text-ink-secondary md:text-[1rem]">
+                          {item.descricao}
+                        </p>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </section>
+          </RevealBlock>
+        );
+      }
+
+      /* ==========================================================================
+         COMPONENTE: SecaoDoCase (Abertura sem subtítulo + seções com H2)
+         ========================================================================== */
+      function SecaoDoCase({ id, titulo, accentColor, paragrafos, isFirstSection }) {
+        return (
+          <RevealBlock>
+            <section
+              id={id}
+              className={`mx-auto max-w-container px-5 sm:px-8 md:px-10 ${
+                isFirstSection ? 'pt-4 pb-12 md:pt-6 md:pb-14' : 'py-10 md:py-12'
+              }`}
+            >
+              <div
+                className={
+                  titulo ? 'border-t border-hairline pt-10 md:pt-12' : ''
+                }
+              >
+                {titulo && (
+                  <div className="mb-6 md:mb-7">
+                    <span
+                      aria-hidden="true"
+                      className="mb-3.5 block h-[3px] w-6"
+                      style={{ backgroundColor: accentColor }}
+                    />
+                    <h2
+                      className="font-display text-[1.5rem] font-bold leading-[1.2] tracking-[-0.025em] text-ink md:text-[1.875rem]"
+                      style={{ textWrap: 'balance' }}
+                    >
+                      {titulo}
+                    </h2>
+                  </div>
+                )}
+
+                <div className="max-w-reading space-y-5">
+                  {paragrafos.map((paragrafo, index) => (
+                    <p
+                      key={index}
+                      className="font-body text-[1rem] leading-[1.7] text-ink-body md:text-[1.0625rem] md:leading-[1.72]"
+                    >
+                      {paragrafo}
+                    </p>
+                  ))}
+                </div>
+              </div>
+            </section>
+          </RevealBlock>
+        );
+      }
+
+      /* ==========================================================================
+         COMPONENTE: Footer (Simples com nome e botão Voltar ao topo)
+         ========================================================================== */
+      function Footer({ authorName, roleTitle, backToTopLabel }) {
+        const handleScrollTop = () => {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        };
+
+        return (
+          <footer className="mt-8 border-t border-hairline bg-canvas md:mt-12">
+            <div className="mx-auto flex max-w-container flex-wrap items-center justify-between gap-4 px-5 py-10 sm:px-8 md:px-10 md:py-12">
+              <div className="flex flex-wrap items-baseline gap-x-3 gap-y-0.5">
+                <span className="font-display text-[1rem] font-bold tracking-[-0.02em] text-ink">
+                  {authorName}
+                </span>
+                <span className="font-body text-[0.875rem] text-ink-muted">
+                  {roleTitle}
+                </span>
+              </div>
+
+              <button
+                type="button"
+                onClick={handleScrollTop}
+                className="inline-flex items-center gap-2 rounded-md border border-ink bg-canvas px-5 py-2.5 font-body text-[0.875rem] font-medium text-ink transition-colors duration-ui hover:bg-ink hover:text-white whitespace-nowrap shrink-0"
+              >
+                {backToTopLabel}
+                <span aria-hidden="true">&uarr;</span>
+              </button>
+            </div>
+          </footer>
+        );
+      }
+
+      /* ==========================================================================
+         APLICAÇÃO PRINCIPAL
+         ========================================================================== */
+      function App() {
+        return (
+          <div className="min-h-screen bg-canvas text-ink">
+            <Header
+              authorName={SITE_CONFIG.authorName}
+              roleTitle={SITE_CONFIG.roleTitle}
+              backLinkLabel={SITE_CONFIG.backLinkLabel}
+              backLinkHref={SITE_CONFIG.backLinkHref}
+            />
+
+            <main>
+              <CaseHero title={CASE_DATA.title} subtitle={CASE_DATA.subtitle} />
+
+              <FichaTecnica items={CASE_DATA.fichaTecnica} />
+
+              <ResumoDoCase paragrafos={CASE_DATA.resumo} />
+
+              <ResultadosEmDestaque
+                titulo={CASE_DATA.resultadosTitulo}
+                resultados={CASE_DATA.resultados}
+              />
+
+              {CASE_DATA.secoes.map((secao, idx) => (
+                <SecaoDoCase
+                  key={secao.id}
+                  id={secao.id}
+                  titulo={secao.titulo}
+                  accentColor={secao.accentColor}
+                  paragrafos={secao.paragrafos}
+                  isFirstSection={idx === 0}
+                />
+              ))}
+            </main>
+
+            <Footer
+              authorName={SITE_CONFIG.authorName}
+              roleTitle={SITE_CONFIG.roleTitle}
+              backToTopLabel={SITE_CONFIG.backToTopLabel}
+            />
+          </div>
+        );
+      }
+
+      const rootElement = document.getElementById('root');
+      const root = ReactDOM.createRoot(rootElement);
+      root.render(<App />);
+    </script>
+  </body>
+</html>

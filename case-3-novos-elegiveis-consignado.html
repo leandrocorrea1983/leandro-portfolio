@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Leandro Corrêa | Product Manager</title>
+    <meta
+      name="description"
+      content="Case de Product Management: Melhorei 5x a conversão de pré-elegíveis em 1 mês adicionando R$ 920K de originação no Consignado Privado da Creditas."
+    />
+    <meta property="og:title" content="Leandro Corrêa | Product Manager" />
+    <meta
+      property="og:description"
+      content="Como elevei de 3% para 15% a taxa de conversão de um público específico do Consignado sem escrever uma linha de código nem alterar regra de negócio."
+    />
+    <meta property="og:type" content="article" />
+
+    <!-- Fonte Satoshi (700 e 900) via Fontshare -->
+    <link rel="preconnect" href="https://api.fontshare.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://api.fontshare.com/v2/css?f[]=satoshi@700,900&display=swap"
+    />
+
+    <!-- Tailwind Play CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Configuração centralizada de tokens no Tailwind -->
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              canvas: '#FFFFFF',
+              ink: '#0A0A0A',
+              'ink-body': '#171717',
+              'ink-secondary': '#525252',
+              'ink-muted': '#737373',
+              surface: '#FAFAFA',
+              hairline: '#E5E5E5',
+              accent: {
+                pink: '#e30b5d',
+                blue: '#250be3',
+                yellow: '#e6b700',
+              },
+            },
+            fontFamily: {
+              display: ['Satoshi', '"Helvetica Neue"', 'Helvetica', 'Arial', 'sans-serif'],
+              body: ['"Helvetica Neue"', 'Helvetica', 'Arial', 'sans-serif'],
+            },
+            maxWidth: {
+              container: '1100px',
+              reading: '68ch',
+            },
+            transitionDuration: {
+              ui: '200ms',
+            },
+          },
+        },
+      };
+    </script>
+
+    <!-- Estilos base globais, variáveis CSS e regras de acessibilidade/animação -->
+    <style>
+      :root {
+        --color-bg: #ffffff;
+        --color-ink: #0a0a0a;
+        --color-ink-body: #171717;
+        --color-ink-secondary: #525252;
+        --color-ink-muted: #737373;
+        --color-surface: #fafafa;
+        --color-hairline: #e5e5e5;
+        --color-accent-pink: #e30b5d;
+        --color-accent-blue: #250be3;
+        --color-accent-yellow: #e6b700;
+        --font-display: 'Satoshi', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+        --font-body: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+      }
+
+      html {
+        scroll-behavior: smooth;
+        background-color: var(--color-bg);
+        color: var(--color-ink);
+        font-family: var(--font-body);
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
+
+      body {
+        margin: 0;
+        background-color: var(--color-bg);
+        color: var(--color-ink);
+        overflow-x: hidden;
+      }
+
+      h1,
+      h2,
+      .font-display {
+        font-family: var(--font-display);
+        font-weight: 700;
+      }
+
+      /* Foco visível para navegação por teclado e acessibilidade */
+      a:focus-visible,
+      button:focus-visible {
+        outline: 2px solid var(--color-ink);
+        outline-offset: 4px;
+        border-radius: 2px;
+      }
+
+      /* Animação discreta de entrada ao rolar */
+      .reveal-section {
+        opacity: 0;
+        transform: translateY(16px);
+        transition: opacity 480ms cubic-bezier(0.16, 1, 0.3, 1),
+          transform 480ms cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      .reveal-section.is-visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      /* Sublinhado colorido para disciplinas (mesmo padrão do Hero da Home) */
+      .underline-accent {
+        display: inline-block;
+        padding-bottom: 2px;
+        background-repeat: no-repeat;
+        background-position: 0 92%;
+        background-size: 100% 3px;
+      }
+
+      .underline-pink {
+        background-image: linear-gradient(var(--color-accent-pink), var(--color-accent-pink));
+      }
+
+      .underline-blue {
+        background-image: linear-gradient(var(--color-accent-blue), var(--color-accent-blue));
+      }
+
+      .underline-yellow {
+        background-image: linear-gradient(var(--color-accent-yellow), var(--color-accent-yellow));
+      }
+
+      /* Sublinhado animado suave nos links de texto */
+      .link-underline {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+      }
+
+      .link-underline::after {
+        content: '';
+        position: absolute;
+        left: 0;
+        bottom: -3px;
+        width: 100%;
+        height: 1.5px;
+        background-color: var(--color-accent-pink);
+        transform: scaleX(0);
+        transform-origin: right center;
+        transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      .link-underline:hover::after,
+      .link-underline:focus-visible::after {
+        transform: scaleX(1);
+        transform-origin: left center;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+        .reveal-section {
+          opacity: 1;
+          transform: none;
+          transition: none;
+        }
+        .link-underline::after {
+          transition: none;
+        }
+      }
+    </style>
+
+    <!-- React 18 UMD + Babel Standalone via CDN -->
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  </head>
+
+  <body>
+    <div id="root"></div>
+
+    <script type="text/babel">
+      const { useEffect, useRef, useState } = React;
+
+      /* ==========================================================================
+         DADOS DO SITE E DO CASE (centralizados para replicação em novas páginas)
+         ========================================================================== */
+      const SITE_CONFIG = {
+        authorName: 'Leandro Corrêa',
+        roleTitle: 'Product Manager',
+        backLinkLabel: 'Voltar para home',
+        backLinkHref: './index.html',
+        backToTopLabel: 'Voltar ao topo',
+      };
+
+      const CASE_DATA = {
+        title:
+          'Melhorei 5x a conversão de pré-elegíveis em 1 mês adicionando R$ 920K de originação',
+        subtitle:
+          'Como elevei de 3% para 15% a taxa de conversão de um público específico do Consignado sem escrever uma linha de código nem alterar regra de negócio',
+        fichaTecnica: [
+          { label: 'Empresa', value: 'Creditas' },
+          { label: 'Cargo', value: 'Product Manager (Growth, CRM, Lifecycle)' },
+          { label: 'Período', value: '2025' },
+          { label: 'Autor', value: 'Leandro Silveira Corrêa' },
+        ],
+        resumo: [
+          'No Consignado Privado da Creditas (B2B2C), a oferta só chegava ao colaborador no 91º dia, quando ele se tornava elegível, e convertia apenas 3%. Eu era responsável por aumentar a conversão dos novos colaboradores elegíveis sem alterar a regra dos 90 dias para elegibilidade, que protege contra a inadimplência. Conduzi um discovery com Customer Research (80 respostas, 50% queriam receber ofertas antes de serem elegíveis), formulei a hipótese de antecipar a comunicação e propus um teaser por e-mail 15 dias antes da elegibilidade. Validei com teste A/B (50% teste, 50% controle) por um mês e, com o resultado confirmado, fiz o rollout para 100% da base. A conversão passou de 3% para 15% (5x), os desembolsos de 89 para 443 e a originação mensal de R$ 230.100 para R$ 1.150.500 neste segmento, sem impacto na inadimplência segundo o CX. O share dos novos colaboradores na frente "1º empréstimo" subiu 3 p.p. Nenhuma linha de código foi desenvolvida neste “quick win”.',
+        ],
+        resultadosTitulo: 'Resultados em Destaque',
+        resultados: [
+          {
+            valor: 'R$ 920K',
+            descricao: 'originação adicional',
+            accentColor: '#e30b5d',
+            shape: 'bar',
+          },
+          {
+            valor: '3% → 15%',
+            descricao: 'conversão de novos elegíveis',
+            accentColor: '#250be3',
+            shape: 'bar',
+          },
+          {
+            valor: '+ 3 p.p.',
+            descricao: 'share dos novos colaboradores',
+            accentColor: '#e6b700',
+            shape: 'bar',
+          },
+        ],
+        secoes: [
+          {
+            id: 'abertura',
+            titulo: null,
+            accentColor: null,
+            paragrafos: [
+              'O público são novos colaboradores de empresas conveniadas da Creditas no Consignado Privado (B2B2C): a empresa envia a base de CPFs e contatos de seus colaboradores, a Creditas comunica a oferta, o crédito é contratado e a parcela é descontada direto na folha de pagamento. Os novos colaboradores só podem contratar após 90 dias de casa, regra que reduz o risco de inadimplência em caso de desligamento no período de experiência.',
+              'A dor é a dívida cara. As dívidas mais comuns desse público são cartão de crédito (45%) e cheque especial (28%), e sem a oferta eles recorrem justamente a esses produtos quando precisam de crédito. A necessidade aparece em momentos sazonais, como fim e início de ano (impostos, matrícula escolar dos filhos), e em eventos de vida como reforma da casa, viagem, faculdade, formatura e casamento. O consignado responde a essa dor com juros baixo, a partir de 1,49%, crédito de até R$ 70 mil, desconto em folha e acesso inclusive para negativados, permitindo trocar dívidas caras por uma mais barata.',
+              'O problema era o timing: a oferta do consignado só chegava no 91º dia para este público, que respondia com uma conversão de 3%. Dos 5.000 novos elegíveis por mês, 59% eram comunicados (2.950) e só 89 contratavam, gerando R$ 230.100 de originação.',
+              'Uma pesquisa com Customer Research mostrou que 50% desse público gostaria de receber ofertas antes mesmo de serem elegíveis.',
+              'Comecei pelo discovery, antes de qualquer solução. Com o time de Customer Research, elaborei uma pesquisa enviada a 1.200 novos colaboradores, que teve 80 respostas em 1 semana (6,7% de resposta). A amostra era pequena, mas avaliei como suficiente para formular uma hipótese, não para provar um resultado. O achado central foi que 50% tinham interesse em receber ofertas de crédito antes de serem elegíveis. Esse insight mudou o foco: em vez de otimizar a mensagem do 91º dia, passei a questionar o momento da comunicação.',
+              'Transformei o insight em hipótese testável: "se anteciparmos a oferta ao público não elegível, ele converterá melhor quando se tornar elegível". Sugeri ao marketing uma comunicação de teaser antecipando a boa notícia do acesso a crédito barato. A mensagem avisava que em 15 dias o colaborador poderia contratar. Para não gerar incômodo à conveniada, a regra dos 90 dias não era exposta. Também descartei flexibilizar a regra de elegibilidade, para não gerar indisposição entre Creditas, conveniadas e colaboradores.',
+              'Depois do teste e do rollout, o CX não percebeu diferença relevante nem feedback negativo no comportamento do público. Com honestidade, não houve discovery contínuo neste caso: o volume de novos colaboradores era baixo frente à base elegível, então o risco do projeto era pequeno.',
+            ],
+          },
+          {
+            id: 'desafios-e-priorizacao',
+            titulo: 'Desafios e Priorização',
+            accentColor: '#e30b5d',
+            paragrafos: [
+              'O desafio central era aumentar a conversão dos novos colaboradores no Consignado Privado sem mexer na regra dos 90 dias. O baseline mensal era de 5.000 novos elegíveis, 59% de cobertura (2.950 comunicados), conversão de 3%, 89 desembolsos, ticket médio de R$ 2.600 e R$ 230.100 de originação. A causa raiz que identifiquei foi o timing: a oferta só chegava no 91º dia, mas a pesquisa indicava que 50% do público queria receber ofertas antes de ser elegível.',
+              'Os resultados desse público compõem a frente de produto "1º empréstimo", da BU de Benefícios. Não posso divulgar o total de originação dessa frente nem quanto os novos colaboradores representam dela, mas posso informar que o share deles aumentou 3 p.p. por conta desta ação.',
+              'Escolhi atacar primeiro a conversão pelo esforço: bastava criar um disparo de e-mail com gatilho 15 dias antes da elegibilidade. Tanto o teste A/B quanto o rollout foram viabilizados sem nenhuma necessidade de desenvolvimento, e esse foi o principal motivo da decisão. Era um quick win óbvio, apoiado em evidência de discovery, com esforço mínimo e potencial relevante de originação.',
+              'A iniciativa respondia a uma meta da BU de aumentar a originação sobre o público que fazia o 1º consignado. Minha priorização se apoiou em dois critérios: a evidência do discovery, que apontava demanda antes da elegibilidade, e o esforço de implementação, que era mínimo por exigir apenas um disparo de e-mail.',
+              'A decisão mais difícil foi descartar a flexibilização da regra de elegibilidade, permitindo a contratação antes dos 90 dias. Isso aumentaria a base elegível e poderia melhorar a originação total, mas traria risco de inadimplência e, principalmente, indisposição entre Creditas, conveniadas e colaboradores. Preferi crescer dentro da regra, ajustando o momento e a mensagem.',
+              'O outro trade-off foi entre antecipar a oferta e proteger a relação com a conveniada: usei o teaser de 15 dias, sem citar os 90 dias. Defini também uma meta otimista de 9% de conversão (3x), baseada na pesquisa, e só escalei após validar com grupo controle.',
+              'Marketing, risco, comercial e conveniados foram alinhados, mas, como a iniciativa era simples, não foi necessário demandar nada deles. Meu papel foi comunicar a estratégia e o lançamento e reportar os resultados, além de conduzir o discovery, a hipótese e a decisão de escalar.',
+            ],
+          },
+          {
+            id: 'execucao',
+            titulo: 'Execução',
+            accentColor: '#250be3',
+            paragrafos: [
+              'Construí a solução em três etapas: discovery, teste A/B e rollout. Depois da pesquisa com Customer Research, acionei o marketing para um e-mail com gatilho automático e abordagem de teaser, enviado 15 dias antes da elegibilidade. No teste A/B, 50% dos novos colaboradores receberam o teaser (grupo teste) e 50% seguiram sem interferência, recebendo a oferta só no 91º dia (controle). O teste rodou o mês de Janeiro/2024 inteiro, com a hipótese de levar a conversão de 3% para 9%. O resultado, entretanto, superou a expectativa: o grupo teste converteu 15%, 5x o baseline.',
+              'Com o resultado validado, fiz o rollout para 100% dos novos colaboradores no mês seguinte, e o incremento se manteve. O funil passou de 89 para 443 desembolsos, e a originação, de R$ 230.100 para R$ 1.150.500.',
+              'Depois, iterei: rodei outro teste A/B antecipando o teaser em 30 e 45 dias antes da elegibilidade. As conversões ficaram entre 4,5% e 7%, acima do baseline, mas bem abaixo dos 15% da janela de 15 dias, então mantive apenas o rollout de 15 dias.',
+              'As ferramentas usadas no projeto foram Braze para layouts e disparos de CRM, Miro para planejamento e Tableau e QuickSight para os dashboards de acompanhamento.',
+              'A decisão mais difícil foi não flexibilizar a regra de elegibilidade. Permitir a contratação antes dos 90 dias daria um impulso na base elegível e na originação total, mas eu a descartei pelo risco de inadimplência e, principalmente, pela indisposição que causaria entre Creditas, empresas conveniadas e colaboradores. Escolhi resolver o problema onde havia espaço: na comunicação.',
+              'Para simplificar, testei uma única hipótese, em um único canal, com um único disparo de e-mail. Não mudei o produto, o app nem a regra de risco, e não precisei de Engenharia nem de desenvolvimento para o teste ou para o rollout. Dessa forma, aprendi rápido e com baixo risco.',
+              'Também decidi validar antes de escalar. Mantive um grupo controle por um mês inteiro, para atribuir o resultado ao teaser com clareza, e só então fiz o rollout para toda a base. Depois, testei janelas mais longas (30 e 45 dias) e decidi manter apenas a de 15 dias, a de melhor resultado. Por fim, desenhei a mensagem sem expor a questão dos 90 dias, protegendo a relação com as conveniadas.',
+            ],
+          },
+          {
+            id: 'resultados-impacto-metricas',
+            titulo: 'Resultados, Impacto e Métricas',
+            accentColor: '#e6b700',
+            paragrafos: [
+              'O teaser multiplicou por 5 a conversão e a originação. O grupo teste converteu 15%, contra 3% do controle, acima da meta de 9% que eu havia definido. O rollout para 100% dos novos colaboradores manteve o ganho.',
+              'No funil mensal, os desembolsos subiram de 89 para 443 (+354) e a originação, de R$ 230.100 para R$ 1.150.500, um incremento de R$ 920.400 por mês. A cobertura (59%, ou 2.950 colaboradores) e o ticket médio (R$ 2.600) ficaram estáveis, o que isola o ganho na conversão. Além disso, o share dos novos colaboradores na frente "1º empréstimo" aumentou 3 p.p. após a ação.',
+              'Em risco e experiência, segundo o CX, não houve impacto na inadimplência geral após o teaser e o rollout, nem diferença relevante ou feedback negativo no comportamento do público. Para o cliente, o benefício foi conhecer mais cedo uma alternativa de crédito mais barata do que as dívidas mais comuns do público (cartão e cheque especial). Para o negócio, foi um ganho relevante de originação sem alterar o produto, a regra de risco ou a estrutura de desenvolvimento.',
+            ],
+          },
+          {
+            id: 'aprendizados',
+            titulo: 'Aprendizados',
+            accentColor: '#e30b5d',
+            paragrafos: [
+              'O aprendizado mais importante foi que conhecer a fundo o produto, o negócio e a jornada do consumidor ajuda a identificar não só as grandes oportunidades, mas também os pequenos quick wins. Neste projeto, sem Engenharia, sem desenvolvimento e sem mudar a regra de elegibilidade, foi possível melhorar um KPI de conversão com resultado relevante em originação.',
+              'Aprendi também sobre o momento da comunicação: antecipar mais nem sempre é o melhor. Os testes com 30 e 45 dias renderam entre 4,5% e 7%, enquanto os 15 dias renderam 15%, e a iteração me mostrou que existe uma janela ótima. Calibrei ainda a confiança no discovery: uma pesquisa com 80 respostas (6,7% dos 1.200 convidados) bastou para formular a hipótese, mas só o teste com grupo controle a validou.',
+              'Em retrospecto, reconheço que não houve discovery contínuo, porque o volume era baixo e o risco, pequeno. A curiosidade esteve em perguntar primeiro se o público queria a oferta antecipada, antes de criar qualquer ação de marketing.',
+              'Como próximos passos, dois caminhos interessantes são realizar discovery sobre como incrementar as alavancas de ticket médio e de cobertura de base.',
+            ],
+          },
+        ],
+      };
+
+      /* ==========================================================================
+         HOOK UTILITÁRIO: IntersectionObserver para reveal suave ao rolar
+         ========================================================================== */
+      function useRevealOnScroll() {
+        const ref = useRef(null);
+        const [visible, setVisible] = useState(false);
+
+        useEffect(() => {
+          const el = ref.current;
+          if (!el) return;
+
+          const prefersReduced =
+            window.matchMedia &&
+            window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+          if (prefersReduced || typeof IntersectionObserver === 'undefined') {
+            setVisible(true);
+            return;
+          }
+
+          const observer = new IntersectionObserver(
+            (entries) => {
+              entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                  setVisible(true);
+                  observer.unobserve(entry.target);
+                }
+              });
+            },
+            { threshold: 0.08, rootMargin: '0px 0px -32px 0px' }
+          );
+
+          observer.observe(el);
+          return () => observer.disconnect();
+        }, []);
+
+        return [ref, visible];
+      }
+
+      function RevealBlock({ children, className = '' }) {
+        const [ref, visible] = useRevealOnScroll();
+        return (
+          <div
+            ref={ref}
+            className={`reveal-section ${visible ? 'is-visible' : ''} ${className}`}
+          >
+            {children}
+          </div>
+        );
+      }
+
+      /* ==========================================================================
+         COMPONENTE: Header (não fixo, rola junto com a página)
+         ========================================================================== */
+      function Header({ authorName, roleTitle, backLinkLabel, backLinkHref }) {
+        const handleBackClick = (event) => {
+          if (backLinkHref && backLinkHref.startsWith('#')) {
+            event.preventDefault();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          }
+        };
+
+        return (
+          <header
+            id="topo"
+            className="w-full border-b border-hairline bg-canvas"
+          >
+            <div className="mx-auto flex max-w-container flex-wrap items-baseline justify-between gap-x-6 gap-y-3 px-5 py-7 sm:px-8 md:px-10 md:py-9">
+              <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                <span className="font-display text-[1.125rem] font-bold tracking-[-0.02em] text-ink">
+                  {authorName}
+                </span>
+                <span className="font-body text-[0.9375rem] text-ink-muted">
+                  {roleTitle}
+                </span>
+                <span className="sm:ml-2 font-body text-[0.9375rem] text-ink whitespace-nowrap">
+                  <span className="underline-accent underline-pink">Produto</span>
+                  <span className="mx-1.5 text-ink-muted">+</span>
+                  <span className="underline-accent underline-blue">Marketing</span>
+                  <span className="mx-1.5 text-ink-muted">+</span>
+                  <span className="underline-accent underline-yellow">Growth</span>
+                </span>
+              </div>
+
+              <a
+                href={backLinkHref}
+                onClick={handleBackClick}
+                className="inline-flex items-center gap-2 rounded-md border border-ink bg-canvas px-5 py-2.5 font-body text-[0.875rem] font-medium text-ink transition-colors duration-ui hover:bg-ink hover:text-white whitespace-nowrap shrink-0"
+              >
+                <span aria-hidden="true">&larr;</span>
+                {backLinkLabel}
+              </a>
+            </div>
+          </header>
+        );
+      }
+
+      /* ==========================================================================
+         COMPONENTE: CaseHero (Título H1 e Subtítulo em largura total do container)
+         ========================================================================== */
+      function CaseHero({ title, subtitle }) {
+        return (
+          <section className="mx-auto max-w-container px-5 pt-12 pb-12 sm:px-8 md:px-10 md:pt-20 md:pb-16">
+            <div className="w-full">
+              <h1
+                className="font-display text-[2rem] font-bold leading-[1.12] tracking-[-0.03em] text-ink sm:text-[2.625rem] md:text-[3.125rem]"
+                style={{ textWrap: 'balance' }}
+              >
+                {title}
+              </h1>
+
+              <p className="mt-6 max-w-[60ch] font-body text-[1.0625rem] leading-[1.6] text-ink-secondary sm:text-[1.1875rem] md:mt-7 md:text-[1.25rem]">
+                {subtitle}
+              </p>
+            </div>
+          </section>
+        );
+      }
+
+      /* ==========================================================================
+         COMPONENTE: FichaTecnica (Grid 4 colunas no desktop, 2 no mobile)
+         ========================================================================== */
+      function FichaTecnica({ items }) {
+        return (
+          <section className="mx-auto max-w-container px-5 sm:px-8 md:px-10">
+            <div className="border-y border-hairline py-7 md:py-8">
+              <dl className="grid grid-cols-2 gap-x-6 gap-y-6 md:grid-cols-4 md:gap-x-8">
+                {items.map((item) => (
+                  <div key={item.label}>
+                    <dt className="font-body text-[0.75rem] tracking-[0.02em] text-ink-muted">
+                      {item.label}
+                    </dt>
+                    <dd className="mt-1.5 font-body text-[0.9375rem] font-medium leading-[1.45] text-ink md:text-[1rem]">
+                      {item.value}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+          </section>
+        );
+      }
+
+      /* ==========================================================================
+         COMPONENTE: ResumoDoCase (Texto do resumo com destaque tipográfico sutil)
+         ========================================================================== */
+      function ResumoDoCase({ paragrafos }) {
+        return (
+          <RevealBlock>
+            <section className="mx-auto max-w-container px-5 py-12 sm:px-8 md:px-10 md:py-16">
+              <div className="max-w-reading space-y-5">
+                {paragrafos.map((texto, index) => (
+                  <p
+                    key={index}
+                    className="font-body text-[1.0625rem] leading-[1.68] text-ink md:text-[1.1875rem] md:leading-[1.68]"
+                  >
+                    {texto}
+                  </p>
+                ))}
+              </div>
+            </section>
+          </RevealBlock>
+        );
+      }
+
+      /* ==========================================================================
+         COMPONENTE: ResultadosEmDestaque (Grade de cards sem carrossel)
+         ========================================================================== */
+      function MetricShape({ shape, color }) {
+        if (shape === 'bar') {
+          return (
+            <span
+              aria-hidden="true"
+              className="block h-[3px] w-7"
+              style={{ backgroundColor: color }}
+            />
+          );
+        }
+        if (shape === 'square') {
+          return (
+            <span
+              aria-hidden="true"
+              className="block h-2.5 w-2.5"
+              style={{ backgroundColor: color }}
+            />
+          );
+        }
+        return (
+          <span
+            aria-hidden="true"
+            className="block h-2.5 w-2.5 rounded-full"
+            style={{ backgroundColor: color }}
+          />
+        );
+      }
+
+      function ResultadosEmDestaque({ titulo, resultados }) {
+        return (
+          <RevealBlock>
+            <section className="mx-auto max-w-container px-5 pb-12 sm:px-8 md:px-10 md:pb-16">
+              <div className="border-t border-hairline pt-12 md:pt-14">
+                <h2 className="font-display text-[1.375rem] font-bold tracking-[-0.02em] text-ink md:text-[1.625rem]">
+                  {titulo}
+                </h2>
+
+                <div className="mt-7 grid grid-cols-1 gap-5 md:mt-8 md:grid-cols-3 md:gap-6">
+                  {resultados.map((item, idx) => (
+                    <div
+                      key={idx}
+                      className="flex flex-col justify-between rounded-lg border border-hairline bg-surface p-6 transition-colors duration-ui hover:border-neutral-300 md:p-8"
+                    >
+                      <div className="mb-6 flex h-3 items-center">
+                        <MetricShape shape={item.shape} color={item.accentColor} />
+                      </div>
+
+                      <div>
+                        <p className="font-display text-[2.25rem] font-bold leading-[1.08] tracking-[-0.03em] text-ink tabular-nums md:text-[2.625rem]">
+                          {item.valor}
+                        </p>
+                        <p className="mt-3 font-body text-[0.9375rem] leading-[1.5] text-ink-secondary md:text-[1rem]">
+                          {item.descricao}
+                        </p>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </section>
+          </RevealBlock>
+        );
+      }
+
+      /* ==========================================================================
+         COMPONENTE: SecaoDoCase (Abertura sem subtítulo + seções com H2)
+         ========================================================================== */
+      function SecaoDoCase({ id, titulo, accentColor, paragrafos, isFirstSection }) {
+        return (
+          <RevealBlock>
+            <section
+              id={id}
+              className={`mx-auto max-w-container px-5 sm:px-8 md:px-10 ${
+                isFirstSection ? 'pt-4 pb-12 md:pt-6 md:pb-14' : 'py-10 md:py-12'
+              }`}
+            >
+              <div
+                className={
+                  titulo ? 'border-t border-hairline pt-10 md:pt-12' : ''
+                }
+              >
+                {titulo && (
+                  <div className="mb-6 md:mb-7">
+                    <span
+                      aria-hidden="true"
+                      className="mb-3.5 block h-[3px] w-6"
+                      style={{ backgroundColor: accentColor }}
+                    />
+                    <h2
+                      className="font-display text-[1.5rem] font-bold leading-[1.2] tracking-[-0.025em] text-ink md:text-[1.875rem]"
+                      style={{ textWrap: 'balance' }}
+                    >
+                      {titulo}
+                    </h2>
+                  </div>
+                )}
+
+                <div className="max-w-reading space-y-5">
+                  {paragrafos.map((paragrafo, index) => (
+                    <p
+                      key={index}
+                      className="font-body text-[1rem] leading-[1.7] text-ink-body md:text-[1.0625rem] md:leading-[1.72]"
+                    >
+                      {paragrafo}
+                    </p>
+                  ))}
+                </div>
+              </div>
+            </section>
+          </RevealBlock>
+        );
+      }
+
+      /* ==========================================================================
+         COMPONENTE: Footer (Simples com nome e botão Voltar ao topo)
+         ========================================================================== */
+      function Footer({ authorName, roleTitle, backToTopLabel }) {
+        const handleScrollTop = () => {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        };
+
+        return (
+          <footer className="mt-8 border-t border-hairline bg-canvas md:mt-12">
+            <div className="mx-auto flex max-w-container flex-wrap items-center justify-between gap-4 px-5 py-10 sm:px-8 md:px-10 md:py-12">
+              <div className="flex flex-wrap items-baseline gap-x-3 gap-y-0.5">
+                <span className="font-display text-[1rem] font-bold tracking-[-0.02em] text-ink">
+                  {authorName}
+                </span>
+                <span className="font-body text-[0.875rem] text-ink-muted">
+                  {roleTitle}
+                </span>
+              </div>
+
+              <button
+                type="button"
+                onClick={handleScrollTop}
+                className="inline-flex items-center gap-2 rounded-md border border-ink bg-canvas px-5 py-2.5 font-body text-[0.875rem] font-medium text-ink transition-colors duration-ui hover:bg-ink hover:text-white whitespace-nowrap shrink-0"
+              >
+                {backToTopLabel}
+                <span aria-hidden="true">&uarr;</span>
+              </button>
+            </div>
+          </footer>
+        );
+      }
+
+      /* ==========================================================================
+         APLICAÇÃO PRINCIPAL
+         ========================================================================== */
+      function App() {
+        return (
+          <div className="min-h-screen bg-canvas text-ink">
+            <Header
+              authorName={SITE_CONFIG.authorName}
+              roleTitle={SITE_CONFIG.roleTitle}
+              backLinkLabel={SITE_CONFIG.backLinkLabel}
+              backLinkHref={SITE_CONFIG.backLinkHref}
+            />
+
+            <main>
+              <CaseHero title={CASE_DATA.title} subtitle={CASE_DATA.subtitle} />
+
+              <FichaTecnica items={CASE_DATA.fichaTecnica} />
+
+              <ResumoDoCase paragrafos={CASE_DATA.resumo} />
+
+              <ResultadosEmDestaque
+                titulo={CASE_DATA.resultadosTitulo}
+                resultados={CASE_DATA.resultados}
+              />
+
+              {CASE_DATA.secoes.map((secao, idx) => (
+                <SecaoDoCase
+                  key={secao.id}
+                  id={secao.id}
+                  titulo={secao.titulo}
+                  accentColor={secao.accentColor}
+                  paragrafos={secao.paragrafos}
+                  isFirstSection={idx === 0}
+                />
+              ))}
+            </main>
+
+            <Footer
+              authorName={SITE_CONFIG.authorName}
+              roleTitle={SITE_CONFIG.roleTitle}
+              backToTopLabel={SITE_CONFIG.backToTopLabel}
+            />
+          </div>
+        );
+      }
+
+      const rootElement = document.getElementById('root');
+      const root = ReactDOM.createRoot(rootElement);
+      root.render(<App />);
+    </script>
+  </body>
+</html>
