@@ -204,6 +204,33 @@
         backLinkLabel: 'Voltar para home',
         backLinkHref: './index.html',
         backToTopLabel: 'Voltar ao topo',
+        contactCta: {
+          title: 'Vamos conversar :)',
+          text: 'Quer saber mais sobre este case? É só me chamar.',
+          buttons: [
+            {
+              label: '→ Whatsapp',
+              href: 'https://api.whatsapp.com/send?phone=5511993377950&text=Oi%2C%20Leandro!%20',
+              hoverClass:
+                'hover:bg-accent-yellow hover:border-accent-yellow hover:text-ink',
+              external: true,
+            },
+            {
+              label: '→ Enviar e-mail',
+              href: 'mailto:leandro.correa@gmail.com',
+              hoverClass:
+                'hover:bg-accent-pink hover:border-accent-pink hover:text-white',
+              external: false,
+            },
+            {
+              label: '→ Linkedin',
+              href: 'https://www.linkedin.com/in/leandrocorrea/',
+              hoverClass:
+                'hover:bg-accent-blue hover:border-accent-blue hover:text-white',
+              external: true,
+            },
+          ],
+        },
       };
 
       const CASE_DATA = {
@@ -579,6 +606,49 @@
       }
 
       /* ==========================================================================
+         COMPONENTE: ContatoCTA (Bloco de contato no mesmo padrão visual da Home)
+         ========================================================================== */
+      function ContatoCTA({ data }) {
+        return (
+          <RevealBlock>
+            <section className="mx-auto max-w-container px-5 pt-10 pb-8 sm:px-8 md:px-10 md:pt-14 md:pb-10">
+              <div className="overflow-hidden rounded-lg border border-hairline bg-surface">
+                <div className="flex h-[5px] w-full" aria-hidden="true">
+                  <span className="flex-1 bg-accent-pink" />
+                  <span className="flex-1 bg-accent-blue" />
+                  <span className="flex-1 bg-accent-yellow" />
+                </div>
+
+                <div className="p-7 sm:p-9 md:p-12">
+                  <h2 className="font-display text-[1.75rem] font-bold leading-[1.15] tracking-[-0.025em] text-ink md:text-[2.125rem]">
+                    {data.title}
+                  </h2>
+
+                  <p className="mt-3 max-w-[56ch] font-body text-[1rem] leading-[1.65] text-ink-secondary md:text-[1.125rem]">
+                    {data.text}
+                  </p>
+
+                  <div className="mt-7 flex flex-wrap items-center gap-3 sm:gap-3.5 md:mt-8">
+                    {data.buttons.map((btn) => (
+                      <a
+                        key={btn.label}
+                        href={btn.href}
+                        target={btn.external ? '_blank' : undefined}
+                        rel={btn.external ? 'noopener noreferrer' : undefined}
+                        className={`inline-flex items-center justify-center rounded-md border border-ink bg-canvas px-5 py-3 font-body text-[0.9375rem] font-medium text-ink transition-all duration-ui whitespace-nowrap shrink-0 ${btn.hoverClass}`}
+                      >
+                        {btn.label}
+                      </a>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </section>
+          </RevealBlock>
+        );
+      }
+
+      /* ==========================================================================
          COMPONENTE: Footer (Simples com nome e botão Voltar ao topo)
          ========================================================================== */
       function Footer({ authorName, roleTitle, backToTopLabel }) {
@@ -646,6 +716,8 @@
                   isFirstSection={idx === 0}
                 />
               ))}
+
+              <ContatoCTA data={SITE_CONFIG.contactCta} />
             </main>
 
             <Footer
