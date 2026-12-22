@@ -208,13 +208,16 @@
         navItems: [
           { label: 'Cases', href: '#cases', color: '#e30b5d' },
           { label: 'Sobre Mim', href: '#sobre-mim', color: '#250be3' },
-          { label: 'Educação', href: '#educacao', color: '#e6b700' },
-          { label: 'Experiência', href: '#experiencia', color: '#e30b5d' },
+          { label: 'Experiência', href: '#experiencia', color: '#e6b700' },
+          { label: 'Educação', href: '#educacao', color: '#e30b5d' },
           { label: 'Habilidades', href: '#habilidades', color: '#250be3' },
         ],
         ctaLinks: {
-          cv: '#cv',
+          cv: 'https://nackqhdfpfqwvpgzwaii.supabase.co/storage/v1/object/public/portfolio-files/06bd6c41-8234-40c4-94c6-5d14033cd24c/cvs/1797696481818.pdf',
           linkedin: 'https://www.linkedin.com/in/leandrocorrea/',
+          whatsapp:
+            'https://api.whatsapp.com/send?phone=5511993377950&text=Oi%2C%20Leandro!%20',
+          email: 'mailto:leandro.correa@gmail.com',
         },
       };
 
@@ -234,13 +237,25 @@
               label: '→ Baixar CV',
               href: SITE_CONFIG.ctaLinks.cv,
               variant: 'primary',
-              external: false,
+              external: true,
             },
             {
               label: '→ Linkedin',
               href: SITE_CONFIG.ctaLinks.linkedin,
               variant: 'secondary-blue',
               external: true,
+            },
+            {
+              label: '→ Whatsapp',
+              href: SITE_CONFIG.ctaLinks.whatsapp,
+              variant: 'secondary-yellow',
+              external: true,
+            },
+            {
+              label: '→ Enviar e-mail',
+              href: SITE_CONFIG.ctaLinks.email,
+              variant: 'primary',
+              external: false,
             },
           ],
         },
@@ -731,6 +746,12 @@
                       <h2 className="font-display text-[1.875rem] font-bold leading-[1.15] tracking-[-0.025em] text-ink md:text-[2.375rem]">
                         {data.title}
                       </h2>
+                      <p className="mt-4 font-body text-[0.9375rem] font-medium leading-[1.5] text-ink-secondary">
+                        {SITE_CONFIG.authorName} | {SITE_CONFIG.roleTitle}
+                      </p>
+                      <p className="mt-1 font-body text-[0.875rem] leading-[1.5] text-ink-muted">
+                        {data.location}
+                      </p>
                     </div>
 
                     {/* Grafismo geométrico moderno em cores sólidas */}
@@ -790,7 +811,7 @@
           <RevealBlock>
             <section
               id="educacao"
-              className="bg-canvas py-16 md:py-24"
+              className="border-t border-hairline bg-surface py-16 md:py-24"
             >
               <div className="mx-auto max-w-container px-5 sm:px-8 md:px-10">
                 <SectionHeading title={data.title} color="#e6b700" />
@@ -888,7 +909,7 @@
           <RevealBlock>
             <section
               id="experiencia"
-              className="border-t border-hairline bg-surface py-16 md:py-24"
+              className="bg-canvas py-16 md:py-24"
             >
               <div className="mx-auto max-w-container px-5 sm:px-8 md:px-10">
                 <SectionHeading title={data.title} color="#e30b5d" />
@@ -897,7 +918,7 @@
                   {data.blocos.map((bloco) => (
                     <div
                       key={bloco.id}
-                      className="overflow-hidden rounded-lg border border-hairline bg-canvas"
+                      className="overflow-hidden rounded-lg border border-hairline bg-surface"
                     >
                       <div
                         className="h-[5px] w-full"
@@ -926,6 +947,17 @@
                       </div>
                     </div>
                   ))}
+                </div>
+
+                <div className="mt-8 md:mt-10">
+                  <a
+                    href={SITE_CONFIG.ctaLinks.linkedin}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center justify-center rounded-md border border-ink bg-canvas px-5 py-3 font-body text-[0.9375rem] font-medium text-ink transition-all duration-ui hover:bg-accent-blue hover:border-accent-blue hover:text-white whitespace-nowrap shrink-0"
+                  >
+                    Ver mais no Linkedin
+                  </a>
                 </div>
               </div>
             </section>
@@ -1053,9 +1085,9 @@
 
               <SobreMim data={HOME_DATA.sobreMim} />
 
-              <Educacao data={HOME_DATA.educacao} />
-
               <ExperienciaProfissional data={HOME_DATA.experiencia} />
+
+              <Educacao data={HOME_DATA.educacao} />
 
               <Habilidades data={HOME_DATA.habilidades} />
             </main>
